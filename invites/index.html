@@ -9,11 +9,12 @@
 <link href="../assets/images/logo/favicon.png" rel="icon"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <meta content="#1B1B1B" name="theme-color"/>
-<link href="../assets/css/site.css?v=20261203c" rel="stylesheet"/>
-<script src="../assets/js/config.js?v=20261203c"></script>
-<script src="../assets/data/translations.js?v=20261203c"></script>
-<script src="../assets/data/familles.js?v=20261203c"></script>
-<script src="../assets/data/faq.js?v=20261203c"></script>
+<link href="../assets/css/site.css?v=20261206a" rel="stylesheet"/>
+<script src="../assets/js/config.js?v=20261206a"></script>
+<script src="../assets/data/translations.js?v=20261206a"></script>
+<script src="../assets/data/familles.js?v=20261206a"></script>
+<script src="../assets/data/tables.js?v=20261206a"></script>
+<script src="../assets/data/faq.js?v=20261206a"></script>
 </head>
 <body data-page="invites"><a class="skip-link" data-i18n="skip" href="#contenu">Aller au contenu</a>
 <header class="nav">
@@ -43,6 +44,7 @@
 <h2 data-i18n="rsvp.bouton" data-requiert-aucun="rsvpFerme">Confirmer ma présence</h2>
 <h2 data-i18n="rsvp.ferme.titre" data-requiert="rsvpFerme">Confirmations closes</h2>
 <p data-i18n="rsvp.ferme" data-requiert="rsvpFerme">Les confirmations sont closes. Merci à toutes celles et ceux qui nous ont répondu.</p>
+<p data-requiert="rsvpFerme"><a class="lien" data-i18n="table.find" href="#table">Trouver ma table</a></p>
 <p data-requiert="rsvpFerme"><a data-i18n-fr="Une question ? Écrivez-nous sur WhatsApp" data-i18n-sw="Una swali? Tuandikieni kwa WhatsApp" data-wa="Bonjour Sarah et Jack, j'ai une question au sujet de mon invitation.">Une question ? Écrivez-nous sur WhatsApp</a></p>
 <p data-i18n-fr="Réponse souhaitée avant le 20 novembre 2026. Une réponse par famille ou par groupe suffit." data-i18n-sw="Tafadhali jibuni kabla ya 20 Novemba 2026. Jibu moja kwa familia au kikundi linatosha." data-requiert-aucun="rsvpFerme">Réponse souhaitée avant le 20 novembre 2026. Une réponse par famille ou par groupe suffit.</p>
 <p class="service-note" data-i18n="rsvp.pending" data-requiert-aucun="appsScript,whatsapp,rsvpFerme">Les confirmations ouvriront prochainement. Revenez sur cette page pour nous répondre.</p><form class="form" data-service="rsvp" id="rsvpForm">
@@ -95,13 +97,15 @@
 <p data-i18n="dress.white" style="font-style:italic;color:var(--cafe);margin-top:8px">Le blanc est réservé à la mariée.</p>
 </div>
 <div class="panneau" id="p-table">
-<h2 data-i18n="invites.table">Ma table</h2>
-<p data-i18n-fr="Entrez le code inscrit sur votre invitation : vous verrez uniquement votre table. Le plan est publié la semaine du mariage." data-i18n-sw="Ingizeni msimbo kwenye mwaliko wenu kuona meza yenu tu. Mpangilio utawekwa wiki ya harusi.">Entrez le code inscrit sur votre invitation : vous verrez uniquement votre table. Le plan est publié la semaine du mariage.</p>
-<form class="form" data-requiert="appsScript" id="tableForm">
-<label><span data-i18n-fr="Code d'invitation" data-i18n-sw="Msimbo wa mwaliko">Code d'invitation</span><input autocomplete="off" name="code" placeholder="Ex. KAT-0412" required="" style="text-transform:uppercase"/></label>
-<button class="bouton" data-i18n-fr="Trouver ma table" data-i18n-sw="Tafuta meza yangu" type="submit">Trouver ma table</button>
+<h2 data-i18n="invites.table" id="table">Ma table</h2>
+<p data-i18n="table.instructions">Saisissez les trois lettres et les trois chiffres du code écrit au dos de votre programme.</p>
+<p data-i18n="table.blank">Si la case « Votre code » est vide, demandez votre code aux mariés ou votre table à l’accueil de la réception.</p>
+<form class="form cache" id="tableForm" method="post">
+<label><span data-i18n-fr="Code d’invitation" data-i18n-sw="Msimbo wa mwaliko">Code d’invitation</span><input autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" name="code" placeholder="XXX-999" required="" style="text-transform:uppercase"/></label>
+<button class="bouton" data-i18n="table.find" type="submit">Trouver ma table</button>
 </form>
-<p aria-live="polite" class="res" id="resPlan"></p>
+<p aria-live="polite" aria-atomic="true" class="res" id="resPlan">Vous pouvez aussi demander votre table à l’accueil.</p>
+<a class="lien cache" data-i18n="table.map" id="tableMap" href="../programme/index.html#plan-salle">Voir sur le plan de la salle</a>
 </div>
 <div class="panneau" id="p-cadeaux">
 <h2 data-i18n="invites.cadeaux">Cadeaux</h2>
@@ -140,7 +144,7 @@
 <a data-i18n="invites.faq" href="../invites/index.html#faq">Questions fréquentes</a>
 <a data-i18n="nav.souvenirs" href="../souvenirs/index.html">Souvenirs</a>
 </div></div>
-<script src="../assets/js/app.js?v=20261203c"></script>
-<script src="../assets/js/pages.js?v=20261203c"></script>
+<script src="../assets/js/app.js?v=20261206a"></script>
+<script src="../assets/js/pages.js?v=20261206a"></script>
 </body>
 </html>

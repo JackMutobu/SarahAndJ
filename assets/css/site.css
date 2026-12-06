@@ -17,3 +17,6 @@
 @media(max-width:700px){.plan-dessin{margin:0 -14px}.plan-dessin .plan-paysage{display:none}.plan-dessin .plan-portrait{display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.nav,.bas,.flottant,.feuille,.lang,.skip-link{display:none!important}body{padding:0}section{padding:25px 0}.heros{padding:20px}.panneaux .panneau{display:block;break-inside:avoid;margin-bottom:32px}footer{background:none;color:var(--cafe)}a{text-decoration:none}}
+
+.plan-dessin .ma-table circle { fill: var(--cafe); stroke: var(--noir); stroke-width: 2; }
+.plan-dessin .ma-table text { fill: white; font-weight: 700; }
