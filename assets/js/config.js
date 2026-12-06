@@ -17,7 +17,7 @@ window.SITE = {
   photos: { lieu: "Kingakati", carte: "https://maps.app.goo.gl/v2Eue5fWtJ92rxd67" }, // photos des mariés après l'église ; lieu vide = ligne masquée
   whatsapp: "",            // ex. "243812345678" — numéro qui reçoit les RSVP de secours
   assistanceJourJ: "",     // numéro WhatsApp d'assistance pendant le direct
-  appsScript: "",          // URL /exec du script Google (RSVP, livre d'or, ma table)
+  appsScript: "",          // URL /exec du script Google (RSVP, livre d'or)
   youtube: "",             // ex. "https://www.youtube.com/watch?v=XXXXXXXX"
   diffusionDebut: "11:45", // heure de Bunia à laquelle le direct commence : 15 min avant le mariage religieux, à confirmer
   rediffusions: [          // après le mariage : [titre, lien YouTube]

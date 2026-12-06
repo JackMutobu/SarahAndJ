@@ -54,7 +54,19 @@
     var lienPhotos = el("photos-lieu");
     if (lienPhotos && S.photos && S.photos.lieu) { lienPhotos.textContent = S.photos.lieu; if (S.photos.carte) lienPhotos.href = S.photos.carte; }
     var blocPlan = el("plan-salle"), plan = window.PLAN_SALLE;
-    if (blocPlan && S.planSalle && plan && plan.id === String(S.planSalle)) { el("plan-dessin").innerHTML = plan.paysage + plan.portrait; blocPlan.classList.remove("cache"); document.body.classList.add("avec-plan"); }
+    if (blocPlan && S.planSalle && plan && plan.id === String(S.planSalle)) {
+      var drawing = el("plan-dessin");
+      drawing.innerHTML = plan.paysage + plan.portrait;
+      blocPlan.classList.remove("cache");
+      document.body.classList.add("avec-plan");
+      var query = new URLSearchParams(location.search);
+      if (query.get("plan") === plan.id && query.has("tables")) {
+        var selected = query.get("tables").split(",");
+        drawing.querySelectorAll("[data-table]").forEach(function (table) {
+          if (selected.includes(table.dataset.table)) table.classList.add("ma-table");
+        });
+      }
+    }
   }
 
   /* ================= DIRECT ================= */
@@ -132,14 +144,57 @@
       }).catch(function () { etatR.textContent = window.t(S.whatsapp ? 'rsvp.failed.wa' : 'rsvp.failed'); if (S.whatsapp) wa.classList.remove('cache'); }).finally(function () { sending = false; button.disabled = false; });
     });
 
-    /* ma table : par code d'invitation, via le script (jamais de liste complète dans le navigateur) */
-    var ft = el("tableForm");
-    ft.addEventListener("submit", function (e) {
-      e.preventDefault(); var code = ft.elements.code.value.trim().toUpperCase(), r = el("resPlan");
-      if (code.length < 4) { r.textContent = window.t("table.code.prompt"); return; }
-      r.textContent = window.t("table.searching");
-      window.lireScript({ type: "table", code: code }).then(function (j) { r.innerHTML = j && j.table ? esc(j.nom) + " — <b>" + esc(j.table) + "</b>" : window.t("table.notfound"); })
-        .catch(function () { r.textContent = window.t("table.pending"); });
+    /* Les codes restent dans le navigateur. Seuls les numéros de table ouvrent le plan. */
+    var tableForm = el("tableForm"), result = el("resPlan"), mapLink = el("tableMap");
+    var seating = window.TABLES;
+    var ready = seating && seating.publie && seating.cles && String(seating.plan) === S.planSalle && window.crypto && window.crypto.subtle;
+    var message = ready ? "" : "table.unavailable", assigned = [], revision = 0;
+    tableForm.classList.toggle("cache", !ready);
+
+    function renderLookup() {
+      result.textContent = message ? window.t(message).replace("{tables}", assigned.join(", ")) : "";
+      mapLink.classList.toggle("cache", !assigned.length);
+      if (assigned.length) {
+        var params = new URLSearchParams({plan: seating.plan, tables: assigned.join(",")});
+        mapLink.href = R + "/programme/index.html?" + params + "#plan-salle";
+      }
+    }
+    document.addEventListener("langue", renderLookup);
+    tableForm.elements.code.addEventListener("input", function () {
+      revision++;
+      message = "";
+      assigned = [];
+      renderLookup();
+    });
+    tableForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var request = ++revision;
+      assigned = [];
+      var code = tableForm.elements.code.value.toUpperCase().replace(/[\s\u2010-\u2015-]/g, "");
+      if (!ready || !/^[A-Z]{3}[0-9]{3}$/.test(code)) {
+        message = ready ? "table.code.prompt" : "table.unavailable";
+        renderLookup();
+        return;
+      }
+      message = "table.searching";
+      renderLookup();
+      try {
+        var bytes = new TextEncoder().encode(seating.sel + ":" + code);
+        var digest = await window.crypto.subtle.digest("SHA-256", bytes);
+        if (revision !== request) return;
+        var key = Array.from(new Uint8Array(digest, 0, 8), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+        var value = seating.cles[key];
+        if (value) {
+          assigned = value.split("+");
+          message = assigned.length === 1 ? "table.one" : "table.many";
+        } else {
+          message = value === "" ? "table.pending" : "table.notfound";
+        }
+      } catch (error) {
+        if (revision !== request) return;
+        message = "table.unavailable";
+      }
+      renderLookup();
     });
 
     /* FAQ */

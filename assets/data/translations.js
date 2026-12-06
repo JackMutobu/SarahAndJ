@@ -432,21 +432,49 @@ window.TRADUCTIONS = {
     "L’envoi n’a pas abouti. Veuillez réessayer.",
     "Jibu halijatumwa. Tafadhali jaribuni tena."
   ],
+  "table.instructions": [
+    "Saisissez les trois lettres et les trois chiffres du code écrit au dos de votre programme.",
+    "Ingizeni herufi tatu na tarakimu tatu za msimbo ulioandikwa nyuma ya programu yenu."
+  ],
+  "table.blank": [
+    "Si la case « Votre code » est vide, demandez votre code aux mariés ou votre table à l’accueil de la réception.",
+    "Ikiwa sehemu ya « Votre code » iko wazi, waombeni maharusi msimbo wenu au ulizeni meza yenu mapokezini."
+  ],
+  "table.find": [
+    "Trouver ma table",
+    "Tafuta meza yangu"
+  ],
+  "table.map": [
+    "Voir sur le plan de la salle",
+    "Angalia kwenye ramani ya ukumbi"
+  ],
   "table.code.prompt": [
-    "Entrez le code inscrit sur votre invitation.",
-    "Ingizeni msimbo kwenye mwaliko wenu."
+    "Le code comporte trois lettres suivies de trois chiffres.",
+    "Msimbo una herufi tatu zikifuatwa na tarakimu tatu."
   ],
   "table.searching": [
     "Recherche…",
     "Inatafuta…"
   ],
   "table.notfound": [
-    "Code introuvable. Notre équipe vous aidera à l’accueil.",
-    "Msimbo haujapatikana. Timu yetu itawasaidia mapokezini."
+    "Code introuvable. Vérifiez le code sur votre programme ou demandez à l’accueil.",
+    "Msimbo haujapatikana. Hakikisheni msimbo ulio kwenye programu yenu au ulizeni mapokezini."
   ],
   "table.pending": [
-    "Le plan de table sera publié la semaine du mariage.",
-    "Mpangilio wa meza utawekwa wiki ya harusi."
+    "L’équipe d’accueil vous indiquera votre table.",
+    "Timu ya mapokezi itawaonyesha meza yenu."
+  ],
+  "table.unavailable": [
+    "La recherche est indisponible. Rechargez la page ou demandez votre table à l’accueil.",
+    "Huduma ya kutafuta meza haipatikani kwa sasa. Pakieni ukurasa tena au ulizeni mapokezini."
+  ],
+  "table.one": [
+    "Table {tables}",
+    "Meza {tables}"
+  ],
+  "table.many": [
+    "Tables {tables}",
+    "Meza {tables}"
   ],
   "soiree.titre": [
     "Le déroulement de la soirée",
