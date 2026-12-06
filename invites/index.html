@@ -9,11 +9,11 @@
 <link href="../assets/images/logo/favicon.png" rel="icon"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <meta content="#1B1B1B" name="theme-color"/>
-<link href="../assets/css/site.css?v=20260906" rel="stylesheet"/>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/data/translations.js?v=20260906-familles"></script>
-<script src="../assets/data/familles.js"></script>
-<script src="../assets/data/faq.js"></script>
+<link href="../assets/css/site.css?v=20261203c" rel="stylesheet"/>
+<script src="../assets/js/config.js?v=20261203c"></script>
+<script src="../assets/data/translations.js?v=20261203c"></script>
+<script src="../assets/data/familles.js?v=20261203c"></script>
+<script src="../assets/data/faq.js?v=20261203c"></script>
 </head>
 <body data-page="invites"><a class="skip-link" data-i18n="skip" href="#contenu">Aller au contenu</a>
 <header class="nav">
@@ -33,24 +33,28 @@
 <main id="contenu"><section>
 <div class="colonne">
 <div class="orne"><h1 data-i18n="invites.titre">Espace invités</h1></div>
+<p class="note-places" data-i18n="soiree.places">Chaque invitation est valable pour le nombre de places qui y est inscrit.</p>
 <div class="cartes">
 <button aria-expanded="false" data-panneau="rsvp"><svg viewbox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"></path></svg><span data-i18n="invites.rsvp"></span></button><button aria-expanded="false" data-panneau="venir"><svg viewbox="0 0 24 24"><path d="M3 15l9-9 9 9M6 12v8h12v-8"></path></svg><span data-i18n="invites.venir"></span></button><button aria-expanded="false" data-panneau="tenues"><svg viewbox="0 0 24 24"><path d="M8 3l4 3 4-3 4 5-3 2v11H7V10L4 8z"></path></svg><span data-i18n="invites.tenues"></span></button>
 <button aria-expanded="false" data-panneau="table"><svg viewbox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3"></ellipse><path d="M6 10v8M18 10v8M4 18h4M16 18h4"></path></svg><span data-i18n="invites.table"></span></button><button aria-expanded="false" data-panneau="cadeaux"><svg viewbox="0 0 24 24"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9c-3 0-5-2-4-4s4 0 4 4zm0 0c3 0 5-2 4-4s-4 0-4 4z"></path></svg><span data-i18n="invites.cadeaux"></span></button><button aria-expanded="false" data-panneau="faq"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"></path></svg><span data-i18n="invites.faq"></span></button>
 </div>
 <div class="panneaux">
 <div class="panneau" id="p-rsvp">
-<h2 data-i18n="rsvp.bouton">Confirmer ma présence</h2>
-<p data-i18n-fr="Réponse souhaitée avant le 20 novembre 2026. Une réponse par famille ou par groupe suffit." data-i18n-sw="Tafadhali jibuni kabla ya 20 Novemba 2026. Jibu moja kwa familia au kikundi linatosha.">Réponse souhaitée avant le 20 novembre 2026. Une réponse par famille ou par groupe suffit.</p>
-<p class="service-note" data-i18n="rsvp.pending" data-requiert-aucun="appsScript,whatsapp">Les confirmations ouvriront prochainement. Revenez sur cette page pour nous répondre.</p><form class="form" data-service="rsvp" id="rsvpForm">
+<h2 data-i18n="rsvp.bouton" data-requiert-aucun="rsvpFerme">Confirmer ma présence</h2>
+<h2 data-i18n="rsvp.ferme.titre" data-requiert="rsvpFerme">Confirmations closes</h2>
+<p data-i18n="rsvp.ferme" data-requiert="rsvpFerme">Les confirmations sont closes. Merci à toutes celles et ceux qui nous ont répondu.</p>
+<p data-requiert="rsvpFerme"><a data-i18n-fr="Une question ? Écrivez-nous sur WhatsApp" data-i18n-sw="Una swali? Tuandikieni kwa WhatsApp" data-wa="Bonjour Sarah et Jack, j'ai une question au sujet de mon invitation.">Une question ? Écrivez-nous sur WhatsApp</a></p>
+<p data-i18n-fr="Réponse souhaitée avant le 20 novembre 2026. Une réponse par famille ou par groupe suffit." data-i18n-sw="Tafadhali jibuni kabla ya 20 Novemba 2026. Jibu moja kwa familia au kikundi linatosha." data-requiert-aucun="rsvpFerme">Réponse souhaitée avant le 20 novembre 2026. Une réponse par famille ou par groupe suffit.</p>
+<p class="service-note" data-i18n="rsvp.pending" data-requiert-aucun="appsScript,whatsapp,rsvpFerme">Les confirmations ouvriront prochainement. Revenez sur cette page pour nous répondre.</p><form class="form" data-service="rsvp" id="rsvpForm">
 <div aria-hidden="true" class="piege"><label>Site<input autocomplete="off" name="site" tabindex="-1"/></label></div>
 <div class="deuxcol">
 <label><span data-i18n-fr="Nom complet" data-i18n-sw="Jina kamili">Nom complet</span><input autocomplete="name" maxlength="200" name="nom" required=""/></label>
 <label><span data-i18n-fr="Téléphone ou WhatsApp" data-i18n-sw="Simu au WhatsApp">Téléphone ou WhatsApp</span><input autocomplete="tel" name="tel" type="tel"/></label>
 </div>
 <fieldset><legend data-i18n-fr="Nous serons présents" data-i18n-sw="Tutahudhuria">Nous serons présents</legend><div class="ligne">
-<label><input name="moments" type="checkbox" value="Mairie"/><span data-i18n-fr="Mairie, 10 h" data-i18n-sw="Ofisini, 10:00">Mairie, 10 h</span></label>
-<label><input name="moments" type="checkbox" value="Église"/><span data-i18n-fr="Église, 14 h 30" data-i18n-sw="Kanisani, 14:30">Église, 14 h 30</span></label>
-<label><input name="moments" type="checkbox" value="Réception"/><span data-i18n-fr="Réception, 19 h" data-i18n-sw="Sherehe, 19:00">Réception, 19 h</span></label>
+<label><input name="moments" type="checkbox" value="Mairie"/><span data-i18n-fr="Mariage civil, 9 h" data-i18n-sw="Ndoa ya serikali, 9:00">Mariage civil, 9 h</span></label>
+<label><input name="moments" type="checkbox" value="Église"/><span data-i18n-fr="Mariage religieux, 12 h" data-i18n-sw="Ndoa ya kanisani, 12:00">Mariage religieux, 12 h</span></label>
+<label><input name="moments" type="checkbox" value="Réception"/><span data-i18n-fr="Réception, 17 h" data-i18n-sw="Sherehe, 17:00">Réception, 17 h</span></label>
 <label><input name="moments" type="checkbox" value="Aucun"/><span data-i18n-fr="Nous ne pourrons pas venir" data-i18n-sw="Hatutaweza kuja">Nous ne pourrons pas venir</span></label>
 </div></fieldset>
 <div class="deuxcol">
@@ -79,11 +83,16 @@
 </div>
 <div class="panneau" id="p-tenues">
 <h2 data-i18n="invites.tenues">Tenues</h2>
-<h3 data-i18n-fr="Le soir : noir et or" data-i18n-sw="Jioni: nyeusi na dhahabu">Le soir : noir et or</h3>
+<h3 data-i18n="tenue.civil.titre">Le matin · mariage civil</h3>
+<div class="dress-palette"><span><i style="background:#803D80"></i><b data-i18n="color.violet">Violet</b></span><span><i style="background:#916B9A"></i><b data-i18n="color.mauve">Mauve</b></span><span><i style="background:#C79FC2"></i><b data-i18n="color.lilas">Lilas</b></span><span><i style="background:#C3396C"></i><b data-i18n="color.framboise">Rose framboise</b></span><span><i style="background:#F1B2BB"></i><b data-i18n="color.poudre">Rose poudré</b></span></div>
+<p data-i18n="dress.civil">Une couleur au choix parmi ces cinq.</p>
+<h3 data-i18n="tenue.eglise.titre">À midi · mariage religieux</h3>
+<div class="dress-palette"><span><i style="background:#3A7D44"></i><b data-i18n="color.green">Vert</b></span><span><i style="background:#FFFFFF;border:1px solid var(--champ)"></i><b data-i18n="color.white">Blanc</b></span></div>
+<p data-i18n="dress.eglise">Tenue en vert et blanc.</p>
+<h3 data-i18n="tenue.soir.titre">Le soir · réception</h3>
 <div class="dress-palette"><span><i style="background:#1B1B1B"></i><b data-i18n="color.black">Noir</b></span><span><i style="background:#C9A548"></i><b data-i18n="color.gold">Or</b></span></div>
 <p data-i18n="dress.guests">Mesdames : robe de soirée noire ou or. Messieurs : costume noir, chemise blanche, cravate ou nœud noir ou or.</p>
 <p data-i18n="dress.white" style="font-style:italic;color:var(--cafe);margin-top:8px">Le blanc est réservé à la mariée.</p>
-<h3 data-i18n-fr="Le matin et l'après-midi" data-i18n-sw="Asubuhi na mchana">Le matin et l'après-midi</h3><p data-i18n="dress.day">Tenue de ville élégante. Le thème noir et or ne concerne que la soirée.</p>
 </div>
 <div class="panneau" id="p-table">
 <h2 data-i18n="invites.table">Ma table</h2>
@@ -111,7 +120,7 @@
 <p class="devise" data-i18n="pied.devise">Stabilité &amp; sagesse</p>
 <p class="sans">SARAH &amp; JACK — BUNIA, 19 DÉCEMBRE 2026</p>
 </footer>
-<a class="flottant" href="../invites/index.html#rsvp" id="flottant"><span data-i18n="rsvp.bouton">Confirmer ma présence</span></a>
+<a class="flottant" data-requiert-aucun="rsvpFerme" href="../invites/index.html#rsvp" id="flottant"><span data-i18n="rsvp.bouton">Confirmer ma présence</span></a>
 <nav aria-label="Navigation mobile" class="bas">
 <a data-nav="accueil" href="../index.html"><svg viewbox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"></path></svg><span data-i18n="nav.accueil">Accueil</span></a>
 <a data-nav="programme" href="../programme/index.html"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span data-i18n="nav.programme">Programme</span></a>
@@ -121,15 +130,17 @@
 </nav>
 <div aria-hidden="true" aria-label="Navigation" aria-modal="true" class="feuille" id="feuille" role="dialog"><div class="panneau">
 <button aria-label="Fermer" class="fermer" data-ferme-feuille="">×</button>
-<a href="../invites/index.html#rsvp">RSVP</a>
+<a data-requiert-aucun="rsvpFerme" href="../invites/index.html#rsvp">RSVP</a>
 <a data-i18n="invites.venir" href="../invites/index.html#venir">Venir à Bunia</a>
 <a data-i18n="invites.tenues" href="../invites/index.html#tenues">Tenues</a>
 <a data-i18n="invites.cadeaux" href="../invites/index.html#cadeaux">Cadeaux</a>
 <a data-i18n="invites.table" href="../invites/index.html#table">Ma table</a>
+<a data-i18n="soiree.titre" href="../programme/index.html#soiree">Le déroulement de la soirée</a>
+<a data-i18n="plan.titre" data-requiert="planSalle" href="../programme/index.html#plan-salle">Plan de la salle</a>
 <a data-i18n="invites.faq" href="../invites/index.html#faq">Questions fréquentes</a>
 <a data-i18n="nav.souvenirs" href="../souvenirs/index.html">Souvenirs</a>
 </div></div>
-<script src="../assets/js/app.js"></script>
-<script src="../assets/js/pages.js"></script>
+<script src="../assets/js/app.js?v=20261203c"></script>
+<script src="../assets/js/pages.js?v=20261203c"></script>
 </body>
 </html>

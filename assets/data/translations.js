@@ -189,8 +189,8 @@ window.TRADUCTIONS = {
     "Unahitaji msaada siku hiyo?"
   ],
   "direct.fuseaux": [
-    "L'heure de la messe là où vous êtes",
-    "Saa ya misa ulipo"
+    "L’heure de la cérémonie là où vous êtes",
+    "Saa ya ibada mahali ulipo"
   ],
   "invites.titre": [
     "Espace invités",
@@ -285,36 +285,36 @@ window.TRADUCTIONS = {
     "Mwanzo wa maisha yetu pamoja."
   ],
   "home.story": [
-    "Notre mariage coutumier a réuni nos deux familles. Le 19 décembre, la mairie, l’église et une soirée en noir et or nous réuniront à nouveau.",
-    "Ndoa yetu ya kimila iliunganisha familia zetu mbili. Tarehe 19 Desemba, tutakutana tena ofisini, kanisani na kwenye sherehe ya nyeusi na dhahabu."
+    "Notre mariage coutumier a réuni nos deux familles. Le 19 décembre, le mariage civil, le mariage religieux et une soirée en noir et or nous réuniront à nouveau.",
+    "Ndoa yetu ya kimila iliunganisha familia zetu mbili. Tarehe 19 Desemba, tutakutana tena kwa ndoa ya serikali, ndoa ya kanisani na sherehe ya nyeusi na dhahabu."
   ],
   "programme.ai": [
     "Visualisation de tenue · image générée",
     "Mfano wa mavazi · picha iliyotengenezwa"
   ],
   "look.0": [
-    "01 · Tout blanc",
-    "01 · Nyeupe"
+    "01 · Les mariés : tout blanc",
+    "01 · Wanandoa: nyeupe"
   ],
   "look.1": [
-    "02 · Blanc & noir",
-    "02 · Nyeupe na nyeusi"
+    "02 · Les mariés : blanc & noir",
+    "02 · Wanandoa: nyeupe na nyeusi"
   ],
   "look.2": [
-    "03 · Noir & or",
-    "03 · Nyeusi na dhahabu"
+    "03 · Les mariés : noir & or",
+    "03 · Wanandoa: nyeusi na dhahabu"
   ],
   "programme.civil.copy": [
-    "Les mariés échangent leurs consentements devant l’officier d’état civil, en blanc tous les deux. Arrivée conseillée à 9 h 40.",
-    "Wanandoa wanatoa ahadi zao mbele ya afisa wa serikali, wote wakiwa wamevaa nyeupe. Fikeni saa 09:40."
+    "Les mariés échangent leurs consentements devant l’officier d’état civil, en blanc tous les deux.",
+    "Wanandoa wanatoa ahadi zao mbele ya afisa wa serikali, wote wakiwa wamevaa nyeupe."
   ],
   "programme.eglise.copy": [
-    "La bénédiction de notre alliance, suivie de la sortie des mariés et des photos. Arrivée conseillée à 14 h 10.",
-    "Baraka za ndoa yetu, kisha kutoka kwa wanandoa na kupiga picha. Fikeni saa 14:10."
+    "La bénédiction de notre alliance, suivie de la sortie des mariés.",
+    "Baraka za ndoa yetu, kisha kutoka kwa wanandoa."
   ],
   "programme.reception.copy": [
-    "Une soirée pour célébrer ensemble. Tenue noir et or ; le blanc est réservé à la mariée. Arrivée conseillée à 18 h 40.",
-    "Jioni ya kusherehekea pamoja. Mavazi nyeusi na dhahabu; nyeupe ni ya bibi arusi. Fikeni saa 18:40."
+    "Une soirée pour célébrer ensemble. Le dîner est servi en buffet, table par table.",
+    "Jioni ya kusherehekea pamoja. Chakula kinatolewa meza kwa meza."
   ],
   "families.audio.pending": [
     "Les messages de Sarah et Jack à leurs familles seront ajoutés ici.",
@@ -337,8 +337,8 @@ window.TRADUCTIONS = {
     "Mwanzo tuliousherehekea pamoja."
   ],
   "story.future": [
-    "La mairie, l’église et une soirée en noir et or, avec vous.",
-    "Ofisini, kanisani na sherehe ya nyeusi na dhahabu, pamoja nanyi."
+    "Le mariage civil, le mariage religieux et une soirée en noir et or, avec vous.",
+    "Ndoa ya serikali, ndoa ya kanisani na sherehe ya nyeusi na dhahabu, pamoja nanyi."
   ],
   "livre.pending": [
     "Le livre d’or ouvrira prochainement.",
@@ -364,10 +364,6 @@ window.TRADUCTIONS = {
     "Le blanc est réservé à la mariée.",
     "Nyeupe ni ya bibi arusi pekee."
   ],
-  "dress.day": [
-    "Tenue de ville élégante. Le thème noir et or concerne la soirée.",
-    "Mavazi ya heshima mchana. Nyeusi na dhahabu ni kwa sherehe ya jioni."
-  ],
   "skip": [
     "Aller au contenu",
     "Nenda kwenye maudhui"
@@ -389,8 +385,8 @@ window.TRADUCTIONS = {
     "Ni leo!"
   ],
   "calendar.provisional": [
-    "Horaires de début confirmés. Heures de fin indicatives ; lieux à confirmer sur le site.",
-    "Saa za kuanza zimethibitishwa. Saa za kumaliza ni makadirio; mahali patathibitishwa kwenye tovuti."
+    "Programme du 19 décembre 2026. Les adresses et les mises à jour sont sur le site.",
+    "Ratiba ya 19 Desemba 2026. Anwani na mabadiliko yapo kwenye tovuti."
   ],
   "direct.videos.pending": [
     "Les vidéos seront publiées ici après le mariage.",
@@ -451,5 +447,177 @@ window.TRADUCTIONS = {
   "table.pending": [
     "Le plan de table sera publié la semaine du mariage.",
     "Mpangilio wa meza utawekwa wiki ya harusi."
+  ],
+  "soiree.titre": [
+    "Le déroulement de la soirée",
+    "Ratiba ya jioni"
+  ],
+  "soiree.sous": [
+    "Réception · samedi 19 décembre",
+    "Sherehe · Jumamosi 19 Desemba"
+  ],
+  "soiree.places": [
+    "Chaque invitation est valable pour le nombre de places qui y est inscrit.",
+    "Kila mwaliko ni kwa idadi ya nafasi iliyoandikwa juu yake."
+  ],
+  "soiree.diner": [
+    "Dîner",
+    "Chakula cha jioni"
+  ],
+  "soiree.buffet": [
+    "Buffet servi table par table",
+    "Chakula kinatolewa meza kwa meza"
+  ],
+  "soiree.buffet.copy": [
+    "Merci d’attendre le tour de votre table.",
+    "Tafadhali subirini zamu ya meza yenu."
+  ],
+  "plan.titre": [
+    "Plan de la salle",
+    "Ramani ya ukumbi"
+  ],
+  "plan.intro": [
+    "Les entrées, la scène, la piste de danse, les buffets et les numéros des tables.",
+    "Milango, jukwaa, sehemu ya kucheza, bufe na namba za meza."
+  ],
+  "plan.alt": [
+    "Plan de la salle de réception : entrées, scène, piste de danse, buffets et tables numérotées.",
+    "Ramani ya ukumbi wa sherehe: milango, jukwaa, sehemu ya kucheza, bufe na meza zenye namba."
+  ],
+  "plan.entree": [
+    "Entrée principale",
+    "Mlango mkuu"
+  ],
+  "plan.entree.cote": [
+    "Entrée latérale",
+    "Mlango wa pembeni"
+  ],
+  "plan.scene": [
+    "Scène",
+    "Jukwaa"
+  ],
+  "plan.piste.a": [
+    "Piste",
+    "Sehemu"
+  ],
+  "plan.piste.b": [
+    "de danse",
+    "ya kucheza"
+  ],
+  "plan.buffet": [
+    "Buffet",
+    "Bufe"
+  ],
+  "plan.legende.table": [
+    "Table et son numéro",
+    "Meza na namba yake"
+  ],
+  "plan.legende.honneur": [
+    "H et P : tables d’honneur",
+    "H na P: meza za heshima"
+  ],
+  "plan.legende.entree": [
+    "Entrée",
+    "Mlango"
+  ],
+  "familles.attente": [
+    "Les noms seront ajoutés prochainement.",
+    "Majina yataongezwa hivi karibuni."
+  ],
+  "tenue.invites": [
+    "Tenue des invités :",
+    "Mavazi ya wageni:"
+  ],
+  "tenue.civil": [
+    "une couleur au choix",
+    "rangi moja mnayochagua"
+  ],
+  "tenue.eglise": [
+    "vert & blanc",
+    "kijani na nyeupe"
+  ],
+  "tenue.soir": [
+    "noir & or",
+    "nyeusi na dhahabu"
+  ],
+  "tenue.civil.titre": [
+    "Le matin · mariage civil",
+    "Asubuhi · ndoa ya serikali"
+  ],
+  "tenue.eglise.titre": [
+    "À midi · mariage religieux",
+    "Mchana · ndoa ya kanisani"
+  ],
+  "tenue.soir.titre": [
+    "Le soir · réception",
+    "Jioni · sherehe"
+  ],
+  "dress.civil": [
+    "Une couleur au choix parmi ces cinq.",
+    "Chagueni rangi moja kati ya hizi tano."
+  ],
+  "dress.eglise": [
+    "Tenue en vert et blanc.",
+    "Mavazi ya kijani na nyeupe."
+  ],
+  "color.violet": [
+    "Violet",
+    "Urujuani"
+  ],
+  "color.mauve": [
+    "Mauve",
+    "Zambarau"
+  ],
+  "color.lilas": [
+    "Lilas",
+    "Zambarau hafifu"
+  ],
+  "color.framboise": [
+    "Rose framboise",
+    "Waridi iliyokolea"
+  ],
+  "color.poudre": [
+    "Rose poudré",
+    "Waridi hafifu"
+  ],
+  "color.green": [
+    "Vert",
+    "Kijani"
+  ],
+  "color.white": [
+    "Blanc",
+    "Nyeupe"
+  ],
+  "soiree.tenue.q": [
+    "Tenue",
+    "Mavazi"
+  ],
+  "soiree.tenue.titre": [
+    "Noir & or",
+    "Nyeusi na dhahabu"
+  ],
+  "programme.photos": [
+    "Puis photos des mariés à",
+    "Kisha picha za wanandoa huko"
+  ],
+  "rsvp.ferme.titre": [
+    "Confirmations closes",
+    "Uthibitisho umefungwa"
+  ],
+  "rsvp.ferme": [
+    "Les confirmations sont closes. Merci à toutes celles et ceux qui nous ont répondu.",
+    "Uthibitisho wa mahudhurio umefungwa. Asanteni nyote mliotujibu."
+  ],
+  "hero.programme.bouton": [
+    "Voir le programme",
+    "Tazama ratiba"
+  ],
+  "hero.tenues": [
+    "Tenues des invités ↗",
+    "Mavazi ya wageni ↗"
+  ],
+  "programme.carte.ouvrir": [
+    "Ouvrir dans Google Maps ↗",
+    "Fungua kwenye Google Maps ↗"
   ]
 };

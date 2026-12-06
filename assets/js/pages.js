@@ -9,10 +9,15 @@
   if (page === "familles") {
     var GROUPES = [["doyens", "Doyens et chefs de famille", "Wazee na viongozi wa familia", "large"], ["parents", "Parents", "Wazazi", "large"], ["representants", "Porte-parole et représentants", "Wasemaji na wawakilishi", ""], ["oncles", "Oncles et tantes", "Wajomba na shangazi", ""], ["fratrie", "Frères, sœurs et proches", "Kaka, dada na wapendwa", "compact"], ["temoins", "Témoins", "Mashahidi", ""], ["comite", "Comité d'organisation", "Kamati ya maandalizi", "compact"]];
     var data = [];
+    /* Seules les fiches validées par la famille sont affichées : "valide": true et un vrai nom. */
+    function valides(side) { return data.filter(function (p) { return p.side === side && p.valide === true && p.name && p.name.trim() && p.name !== "Nom complet"; }).sort(function (a, b) { return a.priority - b.priority; }); }
     function rendre(side) {
       var sw = window.langue() === "sw", cont = el("membres"); cont.innerHTML = "";
-      var liste = data.filter(function (p) { return p.side === side && p.name && p.name !== "Nom complet"; }).sort(function (a, b) { return a.priority - b.priority; });
-      if (!liste.length) { cont.innerHTML = "<p class='centre' style='color:var(--gris);font-style:italic'>" + (sw ? "Majina yataongezwa hivi karibuni." : "Les noms seront ajoutés prochainement.") + "</p>"; return; }
+      var aucun = !valides("sarah").length && !valides("jack").length;
+      document.querySelector(".onglets").classList.toggle("cache", aucun); cont.classList.toggle("cache", aucun);
+      if (aucun) return;
+      var liste = valides(side);
+      if (!liste.length) { cont.innerHTML = "<p class='centre' style='color:var(--gris);font-style:italic'>" + esc(window.t("familles.attente")) + "</p>"; return; }
       GROUPES.forEach(function (g) {
         var m = liste.filter(function (p) { return p.group === g[0]; }); if (!m.length) return;
         var d = document.createElement("div"); d.className = "groupe";
@@ -29,6 +34,27 @@
       document.querySelectorAll(".onglets button").forEach(function (x) { x.setAttribute("aria-selected", "false"); }); b.setAttribute("aria-selected", "true"); side = b.getAttribute("data-side"); rendre(side); }); });
     document.addEventListener("langue", function () { rendre(side); });
     ["sarah", "jack"].forEach(function (k) { var a = el("audio-" + k); if (a && S.audio[k]) { a.querySelector("audio").src = R + "/" + S.audio[k]; a.classList.remove("cache"); } });
+  }
+
+  /* ================= PROGRAMME : plan de la salle ================= */
+  /* Affiché seulement si planSalle (config.js) nomme le plan que build_site_room_plan.py a écrit dans plan-salle.js. */
+  if (page === "programme") {
+    /* Carte Google intégrée si le moment a ses coordonnées (gps) ; sinon le bouton « Voir sur la carte » ouvre le lien. Chargée seulement à l'approche (loading=lazy). */
+    document.querySelectorAll("[data-carte]").forEach(function (a) {
+      var i = a.getAttribute("data-carte"), m = S.moments[+i], zone = document.querySelector('[data-plan-carte="' + i + '"]');
+      if (m && m.gps && zone) {
+        var f = document.createElement("iframe");
+        f.setAttribute("loading", "lazy"); f.setAttribute("referrerpolicy", "no-referrer-when-downgrade"); f.setAttribute("allowfullscreen", ""); f.title = m.lieu + " — Google Maps";
+        f.src = "https://www.google.com/maps?q=" + encodeURIComponent(m.gps) + "&z=16&hl=" + window.langue() + "&output=embed";
+        zone.appendChild(f);
+        if (m.carte) { var l = document.createElement("a"); l.className = "text-link"; l.href = m.carte; l.target = "_blank"; l.rel = "noopener"; l.setAttribute("data-i18n", "programme.carte.ouvrir"); l.textContent = window.t("programme.carte.ouvrir"); zone.appendChild(l); }
+        zone.classList.remove("cache"); a.classList.add("cache");
+      } else if (m && m.carte) { a.href = m.carte; a.target = "_blank"; a.rel = "noopener"; } else a.classList.add("cache");
+    });
+    var lienPhotos = el("photos-lieu");
+    if (lienPhotos && S.photos && S.photos.lieu) { lienPhotos.textContent = S.photos.lieu; if (S.photos.carte) lienPhotos.href = S.photos.carte; }
+    var blocPlan = el("plan-salle"), plan = window.PLAN_SALLE;
+    if (blocPlan && S.planSalle && plan && plan.id === String(S.planSalle)) { el("plan-dessin").innerHTML = plan.paysage + plan.portrait; blocPlan.classList.remove("cache"); document.body.classList.add("avec-plan"); }
   }
 
   /* ================= DIRECT ================= */
