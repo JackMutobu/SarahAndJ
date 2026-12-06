@@ -147,7 +147,8 @@
     /* Les codes restent dans le navigateur. Seuls les numéros de table ouvrent le plan. */
     var tableForm = el("tableForm"), result = el("resPlan"), mapLink = el("tableMap");
     var seating = window.TABLES;
-    var ready = seating && seating.publie && seating.cles && String(seating.plan) === S.planSalle && window.crypto && window.crypto.subtle;
+    var room = window.PLAN_SALLE;
+    var ready = room && room.id === S.planSalle && Array.isArray(room.tables);
     var message = ready ? "" : "table.unavailable", assigned = [], revision = 0;
     tableForm.classList.toggle("cache", !ready);
 
@@ -155,7 +156,7 @@
       result.textContent = message ? window.t(message).replace("{tables}", assigned.join(", ")) : "";
       mapLink.classList.toggle("cache", !assigned.length);
       if (assigned.length) {
-        var params = new URLSearchParams({plan: seating.plan, tables: assigned.join(",")});
+        var params = new URLSearchParams({plan: room.id, tables: assigned.join(",")});
         mapLink.href = R + "/programme/index.html?" + params + "#plan-salle";
       }
     }
@@ -171,29 +172,41 @@
       var request = ++revision;
       assigned = [];
       var code = tableForm.elements.code.value.toUpperCase().replace(/[\s\u2010-\u2015-]/g, "");
-      if (!ready || !/^[A-Z]{3}[0-9]{3}$/.test(code)) {
-        message = ready ? "table.code.prompt" : "table.unavailable";
-        renderLookup();
-        return;
-      }
-      message = "table.searching";
-      renderLookup();
-      try {
-        var bytes = new TextEncoder().encode(seating.sel + ":" + code);
-        var digest = await window.crypto.subtle.digest("SHA-256", bytes);
-        if (revision !== request) return;
-        var key = Array.from(new Uint8Array(digest, 0, 8), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
-        var value = seating.cles[key];
-        if (value) {
-          assigned = value.split("+");
-          message = assigned.length === 1 ? "table.one" : "table.many";
-        } else {
-          message = value === "" ? "table.pending" : "table.notfound";
-        }
-      } catch (error) {
-        if (revision !== request) return;
+      if (!ready) {
         message = "table.unavailable";
+      } else if (/^[A-Z]{3}[0-9]{3}$/.test(code)) {
+        // Programmes distributed with a personal code still open the same map.
+        if (!seating || !seating.publie || String(seating.plan) !== room.id || !window.crypto || !window.crypto.subtle) {
+          message = "table.unavailable";
+        } else {
+          message = "table.searching";
+          renderLookup();
+          try {
+            var bytes = new TextEncoder().encode(seating.sel + ":" + code);
+            var digest = await window.crypto.subtle.digest("SHA-256", bytes);
+            if (revision !== request) return;
+            var key = Array.from(new Uint8Array(digest, 0, 8), function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+            var value = seating.cles[key];
+            if (value) assigned = value.split("+");
+            message = value === "" ? "table.pending" : "table.notfound";
+          } catch (error) {
+            if (revision !== request) return;
+            message = "table.unavailable";
+          }
+        }
+      } else {
+        // A group can have several tables, each with its own T code.
+        var codes = code.split(/[+,/]/);
+        var labels = codes.map(function (item) { return item.substring(1).replace(/^0+(?=\d)/, ""); });
+        if (!codes.every(function (item) { return /^T(?:\d+|H|P)$/.test(item); })) {
+          message = "table.code.prompt";
+        } else if (labels.every(function (label) { return room.tables.includes(label); })) {
+          assigned = Array.from(new Set(labels));
+        } else {
+          message = "table.notfound";
+        }
       }
+      if (assigned.length) message = assigned.length === 1 ? "table.one" : "table.many";
       renderLookup();
     });
 

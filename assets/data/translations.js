@@ -433,8 +433,8 @@ window.TRADUCTIONS = {
     "Jibu halijatumwa. Tafadhali jaribuni tena."
   ],
   "table.instructions": [
-    "Saisissez les trois lettres et les trois chiffres du code écrit au dos de votre programme.",
-    "Ingizeni herufi tatu na tarakimu tatu za msimbo ulioandikwa nyuma ya programu yenu."
+    "Entrez le code de votre table, par exemple T17 pour la table 17.",
+    "Ingizeni msimbo wa meza yenu, kwa mfano T17 kwa meza namba 17."
   ],
   "table.blank": [
     "Si la case « Votre code » est vide, demandez votre code aux mariés ou votre table à l’accueil de la réception.",
@@ -449,8 +449,8 @@ window.TRADUCTIONS = {
     "Angalia kwenye ramani ya ukumbi"
   ],
   "table.code.prompt": [
-    "Le code comporte trois lettres suivies de trois chiffres.",
-    "Msimbo una herufi tatu zikifuatwa na tarakimu tatu."
+    "Écrivez T suivi du numéro de votre table, par exemple T17.",
+    "Andikeni T ikifuatiwa na namba ya meza yenu, kwa mfano T17."
   ],
   "table.searching": [
     "Recherche…",
