@@ -9,11 +9,11 @@
 <link href="../assets/images/logo/favicon.png" rel="icon"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
 <meta content="#1B1B1B" name="theme-color"/>
-<link href="../assets/css/site.css?v=20260906" rel="stylesheet"/>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/data/translations.js?v=20260906-familles"></script>
-<script src="../assets/data/familles.js"></script>
-<script src="../assets/data/faq.js"></script>
+<link href="../assets/css/site.css?v=20261203c" rel="stylesheet"/>
+<script src="../assets/js/config.js?v=20261203c"></script>
+<script src="../assets/data/translations.js?v=20261203c"></script>
+<script src="../assets/data/familles.js?v=20261203c"></script>
+<script src="../assets/data/faq.js?v=20261203c"></script>
 </head>
 <body data-page="souvenirs"><a class="skip-link" data-i18n="skip" href="#contenu">Aller au contenu</a>
 <header class="nav">
@@ -33,7 +33,7 @@
 <main id="contenu"><section class="ivoire">
 <div class="colonne">
 <div class="orne"><h1 data-i18n="souvenirs.histoire">Notre histoire</h1></div>
-<div class="story-intro"><p data-i18n="story.intro">Notre mariage coutumier a déjà réuni nos deux familles. Le 19 décembre, nous avons la joie de célébrer la suite avec vous.</p></div><div class="ligne-temps"><div class="etape"><p class="q" data-i18n="story.already">Nos familles réunies</p><h3 data-i18n="story.customary">Le mariage coutumier</h3><p data-i18n="story.customary.copy">Un premier chapitre célébré ensemble.</p></div><div class="etape"><p class="q" data-i18n="hero.monthdate">19 décembre 2026</p><h3>Pamoja Daima</h3><p data-i18n="story.future">La mairie, l’église et une soirée en noir et or, avec vous.</p></div></div>
+<div class="story-intro"><p data-i18n="story.intro">Notre mariage coutumier a déjà réuni nos deux familles. Le 19 décembre, nous avons la joie de célébrer la suite avec vous.</p></div><div class="ligne-temps"><div class="etape"><p class="q" data-i18n="story.already">Nos familles réunies</p><h3 data-i18n="story.customary">Le mariage coutumier</h3><p data-i18n="story.customary.copy">Un premier chapitre célébré ensemble.</p></div><div class="etape"><p class="q" data-i18n="hero.monthdate">19 décembre 2026</p><h3>Pamoja Daima</h3><p data-i18n="story.future">Le mariage civil, le mariage religieux et une soirée en noir et or, avec vous.</p></div></div>
 </div>
 </section><section>
 <div class="colonne">
@@ -44,7 +44,7 @@
 <figure><img alt="Souvenir de Sarah et Jack · 3" loading="lazy" src="../assets/images/galerie/photo-2.jpg"/></figure>
 <figure><img alt="Souvenir de Sarah et Jack · 4" loading="lazy" src="../assets/images/galerie/photo-4.jpg"/></figure>
 <figure><img alt="Souvenir de Sarah et Jack · 5" loading="lazy" src="../assets/images/galerie/photo-5.jpg"/></figure>
-<figure><img alt="Souvenir de Sarah et Jack · 6" loading="lazy" src="../assets/images/couple/hero.jpg"/></figure>
+<figure><img alt="Souvenir de Sarah et Jack · 6" loading="lazy" src="../assets/images/galerie/photo-6.jpg"/></figure>
 </div>
 <p class="centre" style="margin-top:24px">
 <a class="lien" data-i18n="souvenirs.album" data-requiert="album" href="#" id="album" rel="noopener" target="_blank">Voir l'album partagé</a>
@@ -70,7 +70,7 @@
 <p class="devise" data-i18n="pied.devise">Stabilité &amp; sagesse</p>
 <p class="sans">SARAH &amp; JACK — BUNIA, 19 DÉCEMBRE 2026</p>
 </footer>
-<a class="flottant" href="../invites/index.html#rsvp" id="flottant"><span data-i18n="rsvp.bouton">Confirmer ma présence</span></a>
+<a class="flottant" data-requiert-aucun="rsvpFerme" href="../invites/index.html#rsvp" id="flottant"><span data-i18n="rsvp.bouton">Confirmer ma présence</span></a>
 <nav aria-label="Navigation mobile" class="bas">
 <a data-nav="accueil" href="../index.html"><svg viewbox="0 0 24 24"><path d="M3 11l9-8 9 8v10H3z"></path></svg><span data-i18n="nav.accueil">Accueil</span></a>
 <a data-nav="programme" href="../programme/index.html"><svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg><span data-i18n="nav.programme">Programme</span></a>
@@ -80,15 +80,17 @@
 </nav>
 <div aria-hidden="true" aria-label="Navigation" aria-modal="true" class="feuille" id="feuille" role="dialog"><div class="panneau">
 <button aria-label="Fermer" class="fermer" data-ferme-feuille="">×</button>
-<a href="../invites/index.html#rsvp">RSVP</a>
+<a data-requiert-aucun="rsvpFerme" href="../invites/index.html#rsvp">RSVP</a>
 <a data-i18n="invites.venir" href="../invites/index.html#venir">Venir à Bunia</a>
 <a data-i18n="invites.tenues" href="../invites/index.html#tenues">Tenues</a>
 <a data-i18n="invites.cadeaux" href="../invites/index.html#cadeaux">Cadeaux</a>
 <a data-i18n="invites.table" href="../invites/index.html#table">Ma table</a>
+<a data-i18n="soiree.titre" href="../programme/index.html#soiree">Le déroulement de la soirée</a>
+<a data-i18n="plan.titre" data-requiert="planSalle" href="../programme/index.html#plan-salle">Plan de la salle</a>
 <a data-i18n="invites.faq" href="../invites/index.html#faq">Questions fréquentes</a>
 <a data-i18n="nav.souvenirs" href="../souvenirs/index.html">Souvenirs</a>
 </div></div>
-<script src="../assets/js/app.js"></script>
-<script src="../assets/js/pages.js"></script>
+<script src="../assets/js/app.js?v=20261203c"></script>
+<script src="../assets/js/pages.js?v=20261203c"></script>
 </body>
 </html>

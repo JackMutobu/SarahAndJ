@@ -22,12 +22,14 @@
   function configured(key) { var value = key.split('.').reduce(function (o, k) { return o && o[k]; }, S); return Array.isArray(value) ? value.length > 0 : !!value; }
   window.appliquerLangue = function () {
     document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = window.t(el.dataset.i18n, el.textContent); });
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = window.t(el.getAttribute('data-i18n'), el.textContent); });
     document.querySelectorAll('[data-i18n-fr]').forEach(function (el) { el.textContent = el.getAttribute('data-i18n-' + lang) || el.dataset.i18nFr; });
     document.querySelectorAll('[data-placeholder-fr]').forEach(function (el) { el.placeholder = el.getAttribute('data-placeholder-' + lang); });
     document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang); });
     document.querySelectorAll('[data-lieu]').forEach(function (el) { var m = S.moments[+el.dataset.lieu]; el.textContent = m.lieu || window.t('programme.lieu.attente'); });
-    document.querySelectorAll('[data-horaire]').forEach(function (el) { el.textContent = S.moments[+el.dataset.horaire].debut.replace(':', ' H '); });
+    function heure(hm) { return hm.replace(/^0/, '').replace(':', ' H '); }
+    document.querySelectorAll('[data-horaire]').forEach(function (el) { var m = S.moments[+el.getAttribute('data-horaire')]; el.textContent = heure(m.debut) + (el.hasAttribute('data-plage') ? ' – ' + heure(m.fin) : ''); });
+    document.querySelectorAll('[data-adresse]').forEach(function (el) { var m = S.moments[+el.getAttribute('data-adresse')]; el.textContent = m.adresse || ''; el.classList.toggle('cache', !m.adresse); });
     var fl = document.getElementById('flottant'), saved = window.memoire.lire('rsvp');
     if (fl && saved && saved.envoye === true) { fl.classList.add('fait'); fl.textContent = window.t('rsvp.fait') + ' · ' + window.t('rsvp.modifier'); }
     document.dispatchEvent(new CustomEvent('langue'));
@@ -35,7 +37,7 @@
   document.addEventListener('click', function (e) { var b = e.target.closest('.lang button'); if (!b) return; lang = b.dataset.lang; try { localStorage.setItem('lang', lang); } catch (_) {} window.appliquerLangue(); });
   document.querySelectorAll('[data-requiert]').forEach(function (el) { if (!el.dataset.requiert.split(',').every(configured)) el.classList.add('cache'); });
   document.querySelectorAll('[data-requiert-aucun]').forEach(function (el) { if (el.dataset.requiertAucun.split(',').some(configured)) el.classList.add('cache'); });
-  document.querySelectorAll('[data-service="rsvp"]').forEach(function (el) { if (!S.appsScript && !S.whatsapp) el.classList.add('cache'); });
+  document.querySelectorAll('[data-service="rsvp"]').forEach(function (el) { if (S.rsvpFerme || (!S.appsScript && !S.whatsapp)) el.classList.add('cache'); });
   document.querySelectorAll('[data-wa]').forEach(function (a) { var number = S[a.dataset.waNumber || 'whatsapp']; if (!number) { a.classList.add('cache'); return; } a.href = 'https://wa.me/' + number + '?text=' + encodeURIComponent(a.dataset.wa); });
   document.querySelectorAll('[data-nav]').forEach(function (a) { if (a.dataset.nav === document.body.dataset.page) a.setAttribute('aria-current', 'page'); });
   var sheet = document.getElementById('feuille'), opener;
@@ -70,7 +72,7 @@
     function utc(hm) { return window.bunia(hm).toISOString().replace(/[-:]/g, '').replace('.000', ''); }
     var entries = a.dataset.ics === 'direct' ? [{ id: 'direct', debut: S.diffusionDebut, fin: S.moments[1].fin, lieu: window.t('direct.titre') }] : S.moments;
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sarah et Jack//Wedding//FR', 'CALSCALE:GREGORIAN'];
-    entries.forEach(function (m) { lines.push('BEGIN:VEVENT', 'UID:' + m.id + '-' + S.mariage + '@sarahetjack', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), 'DTSTART:' + utc(m.debut), 'DTEND:' + utc(m.fin), 'SUMMARY:' + escapeICS('Sarah & Jack - ' + window.t(m.id === 'direct' ? 'direct.titre' : 'moment.' + m.id)), 'LOCATION:' + escapeICS(m.lieu || 'Bunia - ' + window.t('programme.lieu.attente')), 'DESCRIPTION:' + escapeICS(window.t('calendar.provisional')), 'END:VEVENT'); });
+    entries.forEach(function (m) { lines.push('BEGIN:VEVENT', 'UID:' + m.id + '-' + S.mariage + '@sarahetjack', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), 'DTSTART:' + utc(m.debut), 'DTEND:' + utc(m.fin), 'SUMMARY:' + escapeICS('Sarah & Jack - ' + window.t(m.id === 'direct' ? 'direct.titre' : 'moment.' + m.id)), 'LOCATION:' + escapeICS(m.lieu ? m.lieu + (m.adresse ? ', ' + m.adresse : '') : 'Bunia - ' + window.t('programme.lieu.attente')), 'DESCRIPTION:' + escapeICS(window.t('calendar.provisional')), 'END:VEVENT'); });
     lines.push('END:VCALENDAR'); var url = URL.createObjectURL(new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' })); var link = document.createElement('a'); link.href = url; link.download = 'mariage-sarah-jack.ics'; link.click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
   });
   function timezones() {
