@@ -120,3 +120,12 @@
 @media(max-width:700px){.album-filter{gap:0 4px}.film-player{width:min(90%,330px,33svh)}}
 .heros .photo figcaption{padding-left:34px;gap:4px 12px}
 @media(max-width:360px){.heros .cover-link{font-size:12px}.heros .photo figcaption{padding-left:28px}}
+
+.fam-album .album-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px}
+.fam-album .album-grid a:not(.wide){aspect-ratio:3/4}
+.fam-album .album-grid a:last-child{grid-column:1/-1;aspect-ratio:3/2;width:min(100%,760px);justify-self:center}
+.fam-album .album-grid img{object-position:center 38%}
+@media(max-width:700px){.fam-album .album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fam-album .album-grid a[href$="/famille-8.jpg"]{grid-column:span 2;aspect-ratio:auto;min-height:0}
+.fam-album .album-grid a[href$="/famille-8.jpg"]:before{content:'';display:block;aspect-ratio:3/2}
+.fam-album .album-grid a[href$="/famille-8.jpg"] img{object-position:50% 54%}

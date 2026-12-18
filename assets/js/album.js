@@ -12,7 +12,7 @@
     dialog.querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-label', window.t('viewer.' + button.value));
     });
-    if (video.textTracks && video.textTracks[0]) {
+    if (video && video.textTracks && video.textTracks[0]) {
       video.textTracks[0].mode = window.langue() === 'sw' ? 'showing' : 'disabled';
     }
   }
@@ -38,7 +38,7 @@
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     show(selection.indexOf(link));
-    if (!video.paused) video.pause();
+    if (video && !video.paused) video.pause();
     dialog.showModal();
     document.body.classList.add('viewing');
   }));
