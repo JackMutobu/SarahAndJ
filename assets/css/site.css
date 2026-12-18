@@ -129,3 +129,18 @@
 .fam-album .album-grid a[href$="/famille-8.jpg"]{grid-column:span 2;aspect-ratio:auto;min-height:0}
 .fam-album .album-grid a[href$="/famille-8.jpg"]:before{content:'';display:block;aspect-ratio:3/2}
 .fam-album .album-grid a[href$="/famille-8.jpg"] img{object-position:50% 54%}
+
+/* La rumba des familles */
+.family-links{justify-content:center}
+.rumba{background:linear-gradient(122deg,#164c3c,#072b24);color:#fff8e8}
+.rumba .eyebrow,.rumba figcaption,.rumba .lien{color:#f0d294}
+.rumba .lien{border-color:#e4c47c}
+.rumba .lien:hover{background:#f0d294;color:#092f25}
+.rumba h2{font-size:clamp(54px,6.2vw,92px);font-weight:400;letter-spacing:-.03em;font-style:italic;line-height:1.02;text-wrap:balance;margin:0 0 24px}
+.rumba .film-player{box-shadow:none}
+.rumba .film-player video{outline:1px solid #dcc89888;outline-offset:7px;box-shadow:0 15px 55px #001c1766}
+.rumba figcaption{margin-top:23px;letter-spacing:.06em}
+.rumba-link{display:inline-block}
+.film-text>.rumba-link{margin-top:16px}
+@media(min-width:701px){.rumba .film-player{grid-area:1/1}.rumba .film-text{grid-area:1/2}.rumba .colonne{grid-template-columns:.85fr 1.15fr}}
+@media(max-width:700px){.rumba figcaption{font-size:10px}.family-links{gap:8px 18px}}
