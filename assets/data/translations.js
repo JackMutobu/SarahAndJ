@@ -77,8 +77,8 @@ window.TRADUCTIONS = {
     "Sherehe na chakula"
   ],
   "accueil.familles.titre": [
-    "Avec la bénédiction des familles Gabriel Kataliko et Jackson Walyavikova",
-    "Kwa baraka za familia za Gabriel Kataliko na Jackson Walyavikova"
+    "Avec la bénédiction des familles Kataliko et Jackson Logo",
+    "Kwa baraka za familia za Kataliko na Jackson Logo"
   ],
   "accueil.familles.texte": [
     "Deux familles, deux histoires, une seule alliance.",
@@ -121,8 +121,8 @@ window.TRADUCTIONS = {
     "Mahali patathibitishwa"
   ],
   "familles.titre": [
-    "Avec la bénédiction des familles Gabriel Kataliko et Jackson Walyavikova",
-    "Kwa baraka za familia za Gabriel Kataliko na Jackson Walyavikova"
+    "Avec la bénédiction des familles Kataliko et Jackson Logo",
+    "Kwa baraka za familia za Kataliko na Jackson Logo"
   ],
   "familles.sous": [
     "Deux familles, deux histoires, une seule alliance.",
@@ -285,8 +285,8 @@ window.TRADUCTIONS = {
     "Mwanzo wa maisha yetu pamoja."
   ],
   "home.story": [
-    "Notre mariage coutumier a réuni nos deux familles. Le 19 décembre, le mariage civil, le mariage religieux et une soirée en noir et or nous réuniront à nouveau.",
-    "Ndoa yetu ya kimila iliunganisha familia zetu mbili. Tarehe 19 Desemba, tutakutana tena kwa ndoa ya serikali, ndoa ya kanisani na sherehe ya nyeusi na dhahabu."
+    "Le 2 juillet 2024, Sarah rentrait des cours à Kinshasa. Nous nous sommes rencontrés pour la première fois dans un lieu appelé « Le Palais ». Exactement 900 jours plus tard, nous nous disons oui à Bunia.",
+    "Tarehe 2 Julai 2024, Sarah alikuwa akitoka darasani mjini Kinshasa. Tulionana kwa mara ya kwanza katika eneo la « Le Palais ». Baada ya siku 900 kamili, tunafunga ndoa mjini Bunia."
   ],
   "programme.ai": [
     "Visualisation de tenue · image générée",
@@ -321,24 +321,12 @@ window.TRADUCTIONS = {
     "Ujumbe wa Sarah na Jack kwa familia zao utaongezwa hapa."
   ],
   "story.intro": [
-    "Notre mariage coutumier a déjà réuni nos deux familles. Le 19 décembre, nous avons la joie de célébrer la suite avec vous.",
-    "Ndoa yetu ya kimila tayari iliunganisha familia zetu mbili. Tarehe 19 Desemba, tutafurahi kusherehekea pamoja nanyi."
-  ],
-  "story.already": [
-    "Nos familles réunies",
-    "Familia zetu pamoja"
+    "Entre le jour où nos regards se sont croisés et celui où nous nous disons oui, il s’est écoulé deux ans, cinq mois et dix-sept jours.",
+    "Tangu siku tulipoonana kwa mara ya kwanza hadi siku ya ndoa yetu, imepita miaka miwili, miezi mitano na siku kumi na saba."
   ],
   "story.customary": [
     "Le mariage coutumier",
     "Ndoa ya kimila"
-  ],
-  "story.customary.copy": [
-    "Un premier chapitre célébré ensemble.",
-    "Mwanzo tuliousherehekea pamoja."
-  ],
-  "story.future": [
-    "Le mariage civil, le mariage religieux et une soirée en noir et or, avec vous.",
-    "Ndoa ya serikali, ndoa ya kanisani na sherehe ya nyeusi na dhahabu, pamoja nanyi."
   ],
   "livre.pending": [
     "Le livre d’or ouvrira prochainement.",
@@ -647,5 +635,265 @@ window.TRADUCTIONS = {
   "programme.carte.ouvrir": [
     "Ouvrir dans Google Maps ↗",
     "Fungua kwenye Google Maps ↗"
+  ],
+  "film.title": [
+    "900 jours",
+    "Siku 900"
+  ],
+  "film.watch": [
+    "Voir le film",
+    "Tazama filamu"
+  ],
+  "album.open": [
+    "Les 31 photos",
+    "Picha 31"
+  ],
+  "story.open": [
+    "Lire notre histoire",
+    "Soma hadithi yetu"
+  ],
+  "story.link": [
+    "Notre histoire en images",
+    "Hadithi yetu kwa picha"
+  ],
+  "film.path": [
+    "Kinshasa  ·  Bunia",
+    "Kinshasa  ·  Bunia"
+  ],
+  "bio.sarah": [
+    "Sarah est ingénieure en géomatique. À Kinshasa, elle a étudié la cartographie et la topographie à l’INBTP. Aujourd’hui, elle est entrepreneure.",
+    "Sarah ni mhandisi wa jiomatiki. Alisomea uchoraji wa ramani na upimaji wa ardhi katika INBTP mjini Kinshasa. Leo ni mjasiriamali."
+  ],
+  "bio.jack": [
+    "Jack est ingénieur logiciel et consultant international. Issu d’une famille d’entrepreneurs, il travaille aussi dans le commerce et la logistique entre la Chine et l’Afrique.",
+    "Jack ni mhandisi wa programu na mshauri wa kimataifa. Ametoka katika familia ya wajasiriamali. Pia anafanya biashara na kuratibu usafirishaji wa bidhaa kati ya China na Afrika."
+  ],
+  "families.thanks": [
+    "À nos parents, à nos familles et à tous ceux qui ont fait le chemin jusqu’à Bunia, merci. Vous étiez à nos côtés pour le mariage coutumier. Quel bonheur de vous retrouver pour ce nouveau oui !",
+    "Kwa wazazi wetu, familia zetu na wote waliosafiri hadi Bunia, asanteni. Mlikuwa nasi kwenye ndoa yetu ya kimila. Tuna furaha kukutana nanyi tena tunapofunga ndoa!"
+  ],
+  "film.sub": [
+    "De Kinshasa à Bunia",
+    "Kutoka Kinshasa hadi Bunia"
+  ],
+  "film.label": [
+    "Le film du jour J",
+    "Filamu ya siku yetu"
+  ],
+  "story.messages": [
+    "Les premiers messages",
+    "Ujumbe wa kwanza"
+  ],
+  "story.butembo": [
+    "Sarah passait ses vacances à Butembo quand nous avons commencé à nous écrire. Nous avons d’abord appris à nous connaître à distance, un message après l’autre.",
+    "Sarah alikuwa likizoni Butembo tulipoanza kuandikiana. Tulianza kufahamiana tukiwa mbali, ujumbe baada ya ujumbe."
+  ],
+  "story.date": [
+    "02  ·  Kinshasa, 2 juillet 2024",
+    "02  ·  Kinshasa, 2 Julai 2024"
+  ],
+  "story.kin": [
+    "De retour à Kinshasa, Sarah avait repris ses études à l’Institut national du bâtiment et des travaux publics. Le 2 juillet, en rentrant des cours, elle a rencontré Jack dans un lieu appelé « Le Palais ». Pour la première fois, nous pouvions nous parler les yeux dans les yeux.",
+    "Aliporudi Kinshasa, Sarah aliendelea na masomo yake katika Institut national du bâtiment et des travaux publics. Tarehe 2 Julai, akitoka darasani, alikutana na Jack katika eneo la « Le Palais ». Kwa mara ya kwanza tulizungumza uso kwa uso."
+  ],
+  "story.day": [
+    "03  ·  Bunia, 19 décembre 2026",
+    "03  ·  Bunia, 19 Desemba 2026"
+  ],
+  "story.bunia": [
+    "Peu à peu, nous avons commencé à parler du foyer que nous voulions bâtir ensemble. Notre mariage coutumier a réuni nos familles. À Bunia, nous nous disons oui devant l’officier d’état civil et devant Dieu, entourés de ceux que nous aimons.",
+    "Polepole tukaanza kuzungumza kuhusu familia tuliyotaka kujenga pamoja. Ndoa yetu ya kimila ilileta familia zetu pamoja. Mjini Bunia tunafunga ndoa ya serikali na ya kanisani, tukiwa pamoja na wapendwa wetu."
+  ],
+  "story.us": [
+    "Faire connaissance avec les mariés ↗",
+    "Wafahamu maharusi ↗"
+  ],
+  "letter.title": [
+    "À Sarah, mon avenir",
+    "Kwa Sarah, maisha yangu ya baadaye"
+  ],
+  "letter.open": [
+    "Ouvrir la lettre",
+    "Fungua barua"
+  ],
+  "letter.one": [
+    "Sarah, tu as appris à dessiner des cartes. Si je devais en tracer une pour nous deux, j’y mettrais trois points. Butembo, où tu étais quand on a commencé à s’écrire. Kinshasa, où je t’ai vue pour la première fois. Et Bunia, où je deviens ton mari.",
+    "Sarah, ulijifunza kuchora ramani. Ningetuchorea ramani yetu, ningeweka alama tatu. Butembo, ulikokuwa tulipoanza kuandikiana. Kinshasa, nilipokuona kwa mara ya kwanza. Na Bunia, ninapokuwa mume wako."
+  ],
+  "letter.two": [
+    "Laissons de la place sur cette carte pour tous les endroits qu’on découvrira ensemble. Et où qu’on aille, ce qui me réjouit le plus, c’est de rentrer à la maison avec toi.",
+    "Tuache nafasi kwenye ramani kwa ajili ya kesho. Natamani kutembelea maeneo mapya pamoja nawe. Na zaidi ya yote, natamani kurudi nawe nyumbani."
+  ],
+  "album.unit": [
+    "photos",
+    "picha"
+  ],
+  "album.title": [
+    "Notre album",
+    "Albamu yetu"
+  ],
+  "album.all": [
+    "Tout",
+    "Zote"
+  ],
+  "album.nous": [
+    "À deux",
+    "Sisi wawili"
+  ],
+  "album.portraits": [
+    "Portraits",
+    "Picha binafsi"
+  ],
+  "album.ceremonie": [
+    "La coutume",
+    "Ndoa ya kimila"
+  ],
+  "photo.221": [
+    "Sous les fleurs",
+    "Chini ya maua"
+  ],
+  "photo.11": [
+    "En noir et blanc",
+    "Picha nyeusi na nyeupe"
+  ],
+  "photo.4": [
+    "Sur les marches",
+    "Kwenye ngazi"
+  ],
+  "photo.3": [
+    "Un genou à terre",
+    "Akiwa amepiga goti"
+  ],
+  "photo.209": [
+    "Le sourire de Sarah",
+    "Tabasamu la Sarah"
+  ],
+  "photo.224": [
+    "Jack en tenue de fête",
+    "Jack katika vazi la sherehe"
+  ],
+  "photo.150": [
+    "Main dans la main",
+    "Tukiwa tumeshikana mikono"
+  ],
+  "photo.176": [
+    "Sur ton épaule",
+    "Begani mwako"
+  ],
+  "photo.188": [
+    "La bague au doigt",
+    "Pete kidoleni"
+  ],
+  "photo.10": [
+    "Un baiser sur la joue",
+    "Busu shavuni"
+  ],
+  "photo.156": [
+    "Sous l’arche fleurie",
+    "Chini ya tao la maua"
+  ],
+  "photo.178": [
+    "Le verre de Sarah",
+    "Glasi ya Sarah"
+  ],
+  "photo.8": [
+    "Un toast à deux",
+    "Tunainua glasi pamoja"
+  ],
+  "photo.195": [
+    "Sarah en noir et or",
+    "Sarah amevaa nyeusi na dhahabu"
+  ],
+  "photo.149": [
+    "Portrait de Jack",
+    "Picha ya Jack"
+  ],
+  "photo.154": [
+    "Face à face",
+    "Uso kwa uso"
+  ],
+  "photo.167": [
+    "Côte à côte",
+    "Bega kwa bega"
+  ],
+  "photo.88": [
+    "Un selfie à deux",
+    "Picha yetu ya pamoja"
+  ],
+  "photo.163": [
+    "Les perles et le verre",
+    "Shanga na glasi"
+  ],
+  "photo.147": [
+    "À la table des mariés",
+    "Mezani kwa maharusi"
+  ],
+  "photo.12": [
+    "Autour du gâteau",
+    "Karibu na keki"
+  ],
+  "photo.155": [
+    "Nos verres à la main",
+    "Tukiwa na glasi mikononi"
+  ],
+  "photo.199": [
+    "Un instant de fête",
+    "Wakati wa sherehe"
+  ],
+  "photo.201": [
+    "Un sourire complice",
+    "Tabasamu la pamoja"
+  ],
+  "viewer.close": [
+    "Fermer",
+    "Funga"
+  ],
+  "viewer.previous": [
+    "Photo précédente",
+    "Picha iliyotangulia"
+  ],
+  "viewer.next": [
+    "Photo suivante",
+    "Picha inayofuata"
+  ],
+  "song.title": [
+    "Notre entrée dans la salle",
+    "Wimbo wa kuingia ukumbini"
+  ],
+  "letter.close": [
+    "Refermer la lettre",
+    "Funga barua"
+  ],
+  "album.garden": [
+    "Au jardin",
+    "Bustani"
+  ],
+  "jardin.1": [
+    "Front contre front",
+    "Paji kwa paji"
+  ],
+  "jardin.2": [
+    "Au jardin",
+    "Bustani"
+  ],
+  "jardin.3": [
+    "Sous les palmes",
+    "Chini ya mitende"
+  ],
+  "jardin.4": [
+    "Les yeux au ciel",
+    "Tukitazama angani"
+  ],
+  "jardin.5": [
+    "Une main sur ton épaule",
+    "Mkono begani mwako"
+  ],
+  "jardin.6": [
+    "Ensemble au jardin",
+    "Pamoja bustanini"
+  ],
+  "jardin.7": [
+    "Dans tes bras",
+    "Mikononi mwako"
   ]
 };
