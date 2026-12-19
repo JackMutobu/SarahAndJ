@@ -14,6 +14,7 @@
 <script src="../assets/data/translations.js?v=20261219d"></script>
 <script src="../assets/data/familles.js?v=20261219a"></script>
 <script src="../assets/data/faq.js?v=20261219a"></script>
+<link href="./photos.css?v=1" rel="stylesheet"/>
 </head>
 <body data-page="direct"><a class="skip-link" data-i18n="skip" href="#contenu">Aller au contenu</a>
 <header class="nav">
@@ -33,6 +34,7 @@
 <main id="contenu"><section class="sombre" id="eglise">
 <div class="colonne">
 <div class="orne"><h1 data-i18n="direct.titre" id="direct-titre">En direct de Bunia</h1></div>
+<a class="photos-jump" href="#photos"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h5l2-3h6l2 3h5v14H2z"/><circle cx="12" cy="13" r="4"/></svg><span data-i18n-fr="Les photos du jour" data-i18n-sw="Picha za leo">Les photos du jour</span> ↓</a>
 <div class="direct-grille" id="direct-grille">
 <div class="direct-info">
 <div data-requiert="facebook" class="direct-lieu">
@@ -61,7 +63,28 @@
 </div>
 <p class="centre" data-requiert="directCivil"><a class="lien" data-direct-civil href="#" target="_blank" rel="noopener"><span data-i18n="moment.civil">Mariage civil</span> · <span data-i18n="acceder">Accéder au direct</span></a></p>
 </div>
-</section><section>
+</section>
+<section id="photos" aria-labelledby="photos-title">
+<div class="colonne">
+<p class="eyebrow">Bunia &nbsp; · &nbsp; 19.12.2026</p>
+<h2 id="photos-title" data-i18n-fr="Notre journée en images" data-i18n-sw="Siku yetu kwa picha">Notre journée en images</h2>
+<div class="photos-tools">
+<span role="status" id="photos-status"></span>
+<button type="button" id="photos-refresh"><span aria-hidden="true">↻</span> <span data-i18n="direct.actualiser">Actualiser</span></button>
+</div>
+<div id="photos-empty">
+<p id="photos-wait" data-i18n-fr="Les premières photos apparaîtront ici au fil de la journée." data-i18n-sw="Picha za kwanza zitaonekana hapa kadiri siku inavyoendelea.">Les premières photos apparaîtront ici au fil de la journée.</p>
+</div>
+<div id="photos-grid"></div>
+<button class="lien" id="photos-more" hidden type="button" data-i18n-fr="Voir plus de photos" data-i18n-sw="Tazama picha zaidi">Voir plus de photos</button>
+<dialog id="photos-view" aria-labelledby="photos-title">
+<button type="button" id="photos-close">×</button>
+<img id="photos-full" alt=""/>
+<div><button type="button" id="photos-back">←</button><span id="photos-counter" aria-live="polite"></span><button type="button" id="photos-next">→</button></div>
+</dialog>
+</div>
+</section>
+<section>
 <div class="colonne">
 <div class="orne"><h2 data-i18n="direct.fuseaux">L’heure de la cérémonie là où vous êtes</h2></div>
 <div class="fuseaux" id="fuseaux"></div>
@@ -97,5 +120,6 @@
 </div></div>
 <script src="../assets/js/app.js?v=20261219d"></script>
 <script src="../assets/js/pages.js?v=20261219d"></script>
+<script src="./photos.js?v=1"></script>
 </body>
 </html>
