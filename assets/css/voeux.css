@@ -1,0 +1,22 @@
+.voeux { background:var(--blanc); padding:clamp(36px,5vw,76px) 0; }
+.voeux-titre { text-align:center; padding-bottom:36px; border-bottom:1px solid var(--champ); }
+.voeux-titre h1 { font-size:clamp(43px,5vw,72px); font-style:italic; font-weight:400; color:var(--cafe); text-wrap:balance; margin-bottom:12px; }
+.voeux-titre p:last-child { text-wrap:balance; }
+.voeux-layout { margin:44px auto 56px; display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:clamp(40px,6vw,92px); align-items:start; }
+.voeux figure { text-align:center; grid-area:1/2; position:sticky; top:calc(var(--nav-h) + 30px); }
+.voeux figure a { display:block; text-decoration:none; color:var(--cafe); }
+.voeux figure img { width:100%; height:auto; box-shadow:0 8px 36px #5a3a261a; margin:0 auto 16px; }
+.voeux article { font-size:clamp(21px,1.76vw,24px); line-height:1.55; }
+.voeux article p+p { margin-top:1em; }
+.voeux .salutation,.voeux .auteur { font-size:1.36em; color:var(--cafe); line-height:1.2; font-weight:500; }
+.voeux .serment { background:var(--ivoire); border-left:2px solid var(--or); padding:clamp(18px,2.2vw,32px); }
+.voeux .salut-final { border-top:1px solid var(--champ); padding-top:22px; font-style:italic; margin-bottom:8px; }
+.voeux time { font:13px Montserrat,sans-serif; color:var(--gris); }
+html[lang=fr] .voeux [lang=sw],html[lang=sw] .voeux [lang=fr] { display:none; }
+@media(max-width:800px){
+ .voeux-layout { display:flex; flex-direction:column; margin:24px auto 42px; gap:32px; }
+ .voeux figure { position:static; width:100%; }
+ .voeux figure a { display:flex; align-items:center; justify-content:center; gap:18px; }
+ .voeux figure img { width:72px; margin:0; }
+ .voeux-titre { padding-bottom:22px; }
+}
