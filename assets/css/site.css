@@ -144,3 +144,30 @@
 .film-text>.rumba-link{margin-top:16px}
 @media(min-width:701px){.rumba .film-player{grid-area:1/1}.rumba .film-text{grid-area:1/2}.rumba .colonne{grid-template-columns:.85fr 1.15fr}}
 @media(max-width:700px){.rumba figcaption{font-size:10px}.family-links{gap:8px 18px}}
+
+/* Direct de la cérémonie religieuse */
+#bandeau-direct{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 16px;background:var(--noir);color:var(--ivoire);font:500 13px/1.45 Montserrat,sans-serif;text-decoration:none;text-align:center}
+#bandeau-direct strong{font-variant-numeric:tabular-nums;color:var(--champ);letter-spacing:.06em}
+#bandeau-direct:hover strong{text-decoration:underline}
+#eglise.sombre{padding:clamp(24px,5vw,60px) 0}
+.avec-facebook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:center;gap:clamp(28px,5vw,70px);margin:32px auto;max-width:1060px}
+.avec-facebook .direct-info{text-align:center}
+.direct-lieu .eyebrow,.direct-info .compte span{color:var(--champ)}
+.direct-lieu h2{font-size:clamp(30px,3.4vw,46px);font-weight:500;line-height:1.1;margin:10px 0 16px;color:var(--ivoire)}
+.direct-info .compte{margin:28px auto;row-gap:12px}
+.direct-info .compte div{min-width:0;padding:0 clamp(10px,2vw,25px);border-color:#dcc89855}
+.direct-info .compte b{font-size:clamp(42px,5vw,62px)}
+#ouvrir-fb{background:var(--champ);color:var(--noir);margin-top:20px;white-space:normal}
+#guide-fb{font:14px/1.65 Montserrat,sans-serif;max-width:420px;margin:22px auto 0;color:var(--ivoire)}
+.direct-fil{width:100%;max-width:500px;margin:auto}
+.direct-fil>div{display:flex;align-items:center;justify-content:space-between;gap:12px;font:13px/1.4 Montserrat,sans-serif;color:var(--champ)}
+#actualiser-fb{font:inherit;color:var(--ivoire);padding:12px 0;background:none;border:0;cursor:pointer;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+#cadre-fb{display:block;border:0;width:100%;height:540px;background:var(--ivoire);border-radius:8px}
+#cadre-fb.video-fb{aspect-ratio:16/9;height:auto;background:black}
+@media(max-width:840px){
+ .avec-facebook{grid-template-columns:minmax(0,1fr);margin:24px auto 0}
+ .direct-info .compte{margin:20px auto 4px}
+ .direct-info .compte span{font-size:11px;letter-spacing:0}
+ #guide-fb{font-size:13px}
+ #bandeau-direct{font-size:12px;gap:8px;flex-wrap:wrap;padding:10px}
+}

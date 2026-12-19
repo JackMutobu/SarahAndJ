@@ -148,6 +148,12 @@ window.TRADUCTIONS = {
     "Comité d'organisation",
     "Kamati ya maandalizi"
   ],
+  "direct.facebook": ["Ouvrir la page Facebook", "Fungua ukurasa wa Facebook"],
+  "direct.voir": ["Voir le direct sur Facebook", "Tazama moja kwa moja kwenye Facebook"],
+  "direct.fil": ["Publications de l’église", "Machapisho ya kanisa"],
+  "direct.actualiser": ["Actualiser", "Pakia upya"],
+  "direct.guide": ["Cherchez la vidéo du mariage dans les publications de l’église. Si elle n’apparaît pas à midi, actualisez le fil ou ouvrez Facebook.", "Tafuteni video ya harusi kwenye machapisho ya kanisa. Isipoonekana saa sita mchana, pakieni upya au fungueni Facebook."],
+  "direct.date": ["19 décembre 2026", "19 Desemba 2026"],
   "direct.titre": [
     "En direct de Bunia",
     "Moja kwa moja kutoka Bunia"

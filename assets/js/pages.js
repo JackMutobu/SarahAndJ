@@ -72,8 +72,50 @@
   /* ================= DIRECT ================= */
   if (page === "direct") {
     var etat = el("direct-etat"), ecran = el("ecran"), titre = el("direct-titre"), lastState;
+    var frame = el('cadre-fb'), timer = el('minuteur');
+    if (S.facebook) {
+      ecran.hidden = true;
+      el('direct-grille').classList.add('avec-facebook');
+      el('ouvrir-fb').href = S.facebookVideo || S.facebook;
+      timer.id = 'compte-direct';
+      if (S.facebookVideo) {
+        el('titre-fil').dataset.i18n = 'moment.eglise';
+        el('titre-fil').textContent = window.t('moment.eglise');
+        el('guide-fb').hidden = true;
+        frame.classList.add('video-fb');
+      }
+      function chargerFacebook() {
+        var video = !!S.facebookVideo;
+        var params = new URLSearchParams({ href: S.facebookVideo || S.facebookPage,
+          width: Math.max(180, Math.round(frame.clientWidth)), height: frame.clientHeight });
+        if (video) params.set('show_text', 'false');
+        else {
+          params.set('tabs', 'timeline');
+          params.set('small_header', 'true');
+          params.set('hide_cover', 'true');
+          params.set('adapt_container_width', 'true');
+          params.set('show_facepile', 'false');
+        }
+        frame.src = 'https://www.facebook.com/plugins/' + (video ? 'video' : 'page') + '.php?' + params;
+      }
+      el('actualiser-fb').onclick = chargerFacebook;
+      chargerFacebook();
+    }
     var id = (S.youtube || '').match(/(?:v=|youtu\.be\/|embed\/|live\/)([\w-]{6,})/);
     function renderDirect() {
+      if (S.facebook) {
+        var phase = window.etatEglise();
+        if (phase + window.langue() !== lastState) {
+          lastState = phase + window.langue();
+          etat.textContent = window.t('direct.date') + ' · ' + S.diffusionDebut.replace(':', ' h ') + ', ' + window.t('direct.bunia');
+          etat.classList.toggle('live', phase === 'live');
+          timer.hidden = phase !== 'avant';
+          document.querySelector('[data-ics="direct"]').hidden = timer.hidden;
+          el('ouvrir-fb').textContent = window.t(phase === 'live' ? 'direct.voir' : 'direct.facebook') + ' ↗';
+        }
+        if (!timer.hidden) window.afficherCompte(timer, window.bunia(S.diffusionDebut), true);
+        return;
+      }
       var now = Date.now(), begin = window.bunia(S.diffusionDebut).getTime(), end = window.bunia(S.moments[1].fin).getTime() + 36e5;
       var state = window.momentActuel() === 'apres' ? 'apres' : now < begin ? 'avant' : now <= end && id ? 'live' : 'attente';
       var key = state + window.langue();

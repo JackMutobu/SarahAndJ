@@ -19,7 +19,11 @@ window.SITE = {
   assistanceJourJ: "",     // numéro WhatsApp d'assistance pendant le direct
   appsScript: "",          // URL /exec du script Google (RSVP, livre d'or)
   youtube: "",             // ex. "https://www.youtube.com/watch?v=XXXXXXXX"
-  diffusionDebut: "11:45", // heure de Bunia à laquelle le direct commence : 15 min avant le mariage religieux, à confirmer
+  diffusionDebut: "12:00", // mariage religieux, heure de Bunia
+  facebook: "https://www.facebook.com/share/1FtR5Mdcej/",
+  facebookPage: "https://www.facebook.com/100068853665587",
+  facebookVideo: "",       // URL publique de la vidéo pour remplacer le fil de l’église
+  directCivil: "",         // lien distinct du mariage civil
   rediffusions: [          // après le mariage : [titre, lien YouTube]
     // ["Cérémonie religieuse", "https://youtu.be/..."],
   ],
