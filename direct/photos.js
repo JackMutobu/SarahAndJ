@@ -7,34 +7,49 @@
   const api = 'https://api.github.com/repos/JackMutobu/SarahAndJ/git/' + ref;
   const ended = () => Date.now() >= Date.parse('2026-12-20T02:00:00+02:00');
   const grid = get('grid'), viewer = get('view'), status = get('status');
-  const clock = new Intl.DateTimeFormat('fr-FR', {timeZone: window.SITE.fuseau, hour:'2-digit', minute:'2-digit',hourCycle:'h23'});
+  const filters = [...document.querySelectorAll('[data-filter]')];
+  let active = 'all', album = [];
   let photos = [], limit = 24, current, version = '', busy = false, offline = false, skipApiUntil = 0;
-  function label(photo) {
-    return text('Photo du mariage à ', 'Picha ya harusi saa ') + clock.format(photo.at * 1000) + ' · Bunia';
+  function ceremony(photo) {
+    if (photo.category === 'civil') return window.t('moment.civil');
+    if (photo.category === 'religieux') return window.t('moment.eglise');
+    return text('Notre journée','Siku yetu');
   }
+  filters.forEach(btn => btn.onclick = () => {
+    active = btn.dataset.filter;
+    limit = 24;
+    render();
+  });
   function updateStatus() {
     const n = photos.length;
     const count = text(n + (n === 1 ? ' photo' : ' photos'), 'Picha ' + n);
     status.dataset.state = offline ? 'offline' : ended() ? 'done' : 'online';
     status.textContent = offline ? text('Connexion interrompue', 'Muunganisho umekatika') :
       busy ? text('Chargement…', 'Inapakia…') :
-      ended() ? count : (n ? count + ' · ' : '') + text('Mise à jour automatique', 'Picha zinaongezwa kiotomatiki');
+      ended() ? count : text('Mise à jour automatique', 'Picha zinaongezwa kiotomatiki');
     get('empty').hidden = !!n || offline || busy || ended();
     get('refresh').disabled = busy;
     get('more').hidden = limit >= n;
   }
   function render() {
+    photos = active === 'all' ? album : album.filter(p => p.category === active);
+    for (const btn of filters) {
+      const key = btn.dataset.filter;
+      btn.setAttribute('aria-pressed', key === active);
+      btn.querySelector('small').textContent = album.length ? (key === 'all' ? album.length : album.filter(p => p.category === key).length) : '';
+    }
     const fragment = document.createDocumentFragment();
-    photos.slice(0,limit).forEach(photo => {
-      const btn = document.createElement('button'), img = new Image(), time = document.createElement('time');
+    photos.slice(0,limit).forEach((photo,index) => {
+      const btn = document.createElement('button'), img = new Image(), caption = document.createElement('span');
       btn.type = 'button';
-      btn.setAttribute('aria-label', label(photo));
-      img.loading = 'lazy';
+      btn.setAttribute('aria-label', ceremony(photo) + ' · ' + (index+1) + ' / ' + photos.length);
+      img.loading = index < 3 ? 'eager' : 'lazy';
       img.alt = '';
-      img.src = photo.url + '-s.jpg';
-      time.dateTime = new Date(photo.at * 1000).toISOString();
-      time.textContent = clock.format(photo.at * 1000);
-      btn.append(img,time);
+      img.onload = () => btn.classList.toggle('wide', img.naturalWidth > img.naturalHeight);
+      img.src = photo.url + (index === 0 || photos.length <= 2 ? '.jpg' : '-s.jpg');
+      caption.textContent = ceremony(photo);
+      btn.append(img);
+      if (active === 'all' && photo.category) btn.append(caption);
       btn.onclick = () => show(photo);
       fragment.append(btn);
     });
@@ -44,9 +59,9 @@
   function show(photo) {
     current = photo;
     const full = get('full');
-    full.alt = label(photo);
+    full.alt = ceremony(photo);
     if (full.src !== photo.url + '.jpg') full.src = photo.url + '.jpg';
-    get('counter').textContent = (photos.indexOf(photo)+1) + ' / ' + photos.length + '  ·  ' + clock.format(photo.at*1000) + ' Bunia';
+    get('counter').textContent = (photos.indexOf(photo)+1) + ' / ' + photos.length + '  ·  ' + ceremony(photo);
     get('back').hidden = get('next').hidden = photos.length < 2;
     if (!viewer.open) viewer.showModal();
   }
@@ -92,11 +107,11 @@
       const base = raw + (sha || ref) + '/';
       const result = await json(base+'photos.json');
       const entries = result.photos.filter(p => /^[a-f0-9]{24}$/.test(p.id) && Number.isInteger(p.at));
-      if (!sha && entries.length < photos.length) return;
+      if (!sha && entries.length < album.length) return;
       if (viewer.open) return;
-      if (entries.map(p=>p.id).join() !== photos.map(p=>p.id).join()) {
-        const previous = new Map(photos.map(p=>[p.id,p]));
-        photos = entries.map(p=>previous.get(p.id) || {...p,url:base+p.id});
+      if (entries.map(p=>p.id+p.category).join() !== album.map(p=>p.id+p.category).join()) {
+        const previous = new Map(album.map(p=>[p.id,p]));
+        album = entries.map(p=>({...p, url:previous.get(p.id)?.url || base+p.id}));
         render();
       }
       version=sha;

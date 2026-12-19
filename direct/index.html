@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>En direct — Sarah &amp; Jack, 19 décembre 2026</title>
+<title>Photos et vidéo du mariage — Sarah &amp; Jack, 19 décembre 2026</title>
 <meta content="Mariage de Sarah et Jack, Bunia, 19 décembre 2026. Pamoja daima." name="description"/>
 <link href="../assets/images/logo/favicon.png" rel="icon"/>
 <link href="../manifest.webmanifest" rel="manifest"/>
@@ -14,7 +14,7 @@
 <script src="../assets/data/translations.js?v=20261219d"></script>
 <script src="../assets/data/familles.js?v=20261219a"></script>
 <script src="../assets/data/faq.js?v=20261219a"></script>
-<link href="./photos.css?v=1" rel="stylesheet"/>
+<link href="./photos.css?v=2" rel="stylesheet"/>
 </head>
 <body data-page="direct"><a class="skip-link" data-i18n="skip" href="#contenu">Aller au contenu</a>
 <header class="nav">
@@ -31,46 +31,30 @@
 <div aria-label="Langue" class="lang" role="group"><button aria-pressed="true" data-lang="fr">FR</button><button aria-pressed="false" data-lang="sw">SW</button></div>
 </div>
 </header>
-<main id="contenu"><section class="sombre" id="eglise">
-<div class="colonne">
-<div class="orne"><h1 data-i18n="direct.titre" id="direct-titre">En direct de Bunia</h1></div>
-<a class="photos-jump" href="#photos"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h5l2-3h6l2 3h5v14H2z"/><circle cx="12" cy="13" r="4"/></svg><span data-i18n-fr="Les photos du jour" data-i18n-sw="Picha za leo">Les photos du jour</span> ↓</a>
-<div class="direct-grille" id="direct-grille">
-<div class="direct-info">
-<div data-requiert="facebook" class="direct-lieu">
-<p class="eyebrow" data-i18n="moment.eglise">Mariage religieux</p>
-<h2 data-lieu="1">Église CBCA Bunia Ville</h2>
-</div>
-<p class="direct-etat" id="direct-etat"></p>
-<div data-requiert="facebook" id="direct-facebook">
-<div class="compte" role="timer" id="minuteur"></div>
-<a class="bouton" id="ouvrir-fb" href="https://www.facebook.com/share/1FtR5Mdcej/" target="_blank" rel="noopener">Ouvrir la page Facebook</a>
-<p id="guide-fb" data-i18n="direct.guide"></p>
-</div>
-<div class="ecran" id="ecran"></div>
-<div class="rediff cache" id="rediff"></div>
-<p class="centre" style="margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-<a class="lien" data-i18n="direct.ouvrir" data-requiert="youtube" href="#" id="ouvrir-yt" rel="noopener" target="_blank">Ouvrir sur YouTube</a>
-<a class="lien" data-i18n="direct.rappel" data-ics="direct" href="#">Ajouter un rappel</a>
-</p>
-<p class="centre" data-i18n-fr="Le lien de diffusion sera publié ici quelques jours avant le mariage." data-i18n-sw="Kiungo cha matangazo kitawekwa hapa siku chache kabla ya harusi." data-requiert-aucun="youtube,facebook" style="margin-top:14px;color:var(--champ);font-style:italic">Le lien de diffusion sera publié ici quelques jours avant le mariage.</p>
-</div>
-<div class="direct-fil" data-requiert="facebook">
-<div><span data-i18n="direct.fil" id="titre-fil">Publications de l’église</span>
-<button type="button" id="actualiser-fb" aria-controls="cadre-fb"><span aria-hidden="true">↻ </span><span data-i18n="direct.actualiser">Actualiser</span></button></div>
-<iframe id="cadre-fb" title="Facebook · CBCA Bunia Ville" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-</div>
-</div>
-<p class="centre" data-requiert="directCivil"><a class="lien" data-direct-civil href="#" target="_blank" rel="noopener"><span data-i18n="moment.civil">Mariage civil</span> · <span data-i18n="acceder">Accéder au direct</span></a></p>
-</div>
-</section>
+<main id="contenu">
 <section id="photos" aria-labelledby="photos-title">
 <div class="colonne">
-<p class="eyebrow">Bunia &nbsp; · &nbsp; 19.12.2026</p>
-<h2 id="photos-title" data-i18n-fr="Notre journée en images" data-i18n-sw="Siku yetu kwa picha">Notre journée en images</h2>
+<div class="photos-heading">
+<div>
+<p class="eyebrow">Bunia &nbsp; · &nbsp; <span data-i18n="direct.date">19 décembre 2026</span></p>
+<h1 id="photos-title" data-i18n-fr="Notre journée en images" data-i18n-sw="Siku yetu kwa picha">Notre journée en images</h1>
+</div>
+<a class="replay" id="eglise" href="https://www.facebook.com/share/v/18t48piome/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+<span class="replay-cover"><img src="./cbca-bunia-ville.jpg" alt="" width="1920" height="1080"/><svg aria-hidden="true" viewBox="0 0 40 40"><circle fill="white" cx="20" cy="20" r="19"/><path fill="#291f19" d="M16 12L28 20 16 28Z"/></svg></span>
+<span><strong data-i18n-fr="Revoir le mariage religieux" data-i18n-sw="Tazama tena ndoa ya kanisani">Revoir le mariage religieux</strong>
+<small>CBCA Bunia Ville · Facebook ↗</small></span>
+</a>
+</div>
+<div class="photos-bar">
+<div class="photos-filters" role="group" aria-labelledby="photos-title">
+<button type="button" data-filter="all" aria-pressed="true"><span data-i18n-fr="Toutes" data-i18n-sw="Zote">Toutes</span> <small></small></button>
+<button type="button" data-filter="civil" aria-pressed="false"><span data-i18n-fr="Civil" data-i18n-sw="Serikalini">Civil</span> <small></small></button>
+<button type="button" data-filter="religieux" aria-pressed="false"><span data-i18n-fr="Religieux" data-i18n-sw="Kanisani">Religieux</span> <small></small></button>
+</div>
 <div class="photos-tools">
 <span role="status" id="photos-status"></span>
 <button type="button" id="photos-refresh"><span aria-hidden="true">↻</span> <span data-i18n="direct.actualiser">Actualiser</span></button>
+</div>
 </div>
 <div id="photos-empty">
 <p id="photos-wait" data-i18n-fr="Les premières photos apparaîtront ici au fil de la journée." data-i18n-sw="Picha za kwanza zitaonekana hapa kadiri siku inavyoendelea.">Les premières photos apparaîtront ici au fil de la journée.</p>
@@ -84,15 +68,7 @@
 </dialog>
 </div>
 </section>
-<section>
-<div class="colonne">
-<div class="orne"><h2 data-i18n="direct.fuseaux">L’heure de la cérémonie là où vous êtes</h2></div>
-<div class="fuseaux" id="fuseaux"></div>
-<div class="etroit" style="margin-top:34px">
-<p data-requiert="assistanceJourJ" style="margin-top:12px"><span data-i18n="direct.aide">Besoin d'aide le jour J ?</span> <a data-i18n-fr="Écrivez-nous sur WhatsApp" data-i18n-sw="Tuandikieni kwa WhatsApp" data-wa="Bonjour, j'ai besoin d'aide pour suivre le direct du mariage." data-wa-number="assistanceJourJ">Écrivez-nous sur WhatsApp</a>.</p>
-</div>
-</div>
-</section></main>
+</main>
 <footer>
 <img alt="" src="../assets/images/logo/sceau-or.svg"/>
 <p class="devise" data-i18n="pied.devise">Stabilité &amp; sagesse</p>
@@ -119,7 +95,6 @@
 <a data-i18n="nav.souvenirs" href="../souvenirs/index.html">Souvenirs</a>
 </div></div>
 <script src="../assets/js/app.js?v=20261219d"></script>
-<script src="../assets/js/pages.js?v=20261219d"></script>
-<script src="./photos.js?v=1"></script>
+<script src="./photos.js?v=2"></script>
 </body>
 </html>
