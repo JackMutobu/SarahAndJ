@@ -12,6 +12,7 @@
   let active = selectedFilter(), album = [];
   let photos = [], limit = 24, current, version = '', busy = false, offline = false, skipApiUntil = 0;
   function ceremony(photo) {
+    if (photo.category === 'kingakati') return text('Séance à Kingakati','Picha za Kingakati');
     if (photo.category === 'soiree') return text('Soirée','Sherehe');
     if (photo.category === 'civil') return window.t('moment.civil');
     if (photo.category === 'religieux') return window.t('moment.eglise');
