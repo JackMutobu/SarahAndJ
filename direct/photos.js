@@ -8,15 +8,23 @@
   const ended = () => Date.now() >= Date.parse('2026-12-20T02:00:00+02:00');
   const grid = get('grid'), viewer = get('view'), status = get('status');
   const filters = [...document.querySelectorAll('[data-filter]')];
-  let active = 'all', album = [];
+  const selectedFilter = () => filters.find(btn => '#' + btn.dataset.filter === location.hash)?.dataset.filter || 'all';
+  let active = selectedFilter(), album = [];
   let photos = [], limit = 24, current, version = '', busy = false, offline = false, skipApiUntil = 0;
   function ceremony(photo) {
+    if (photo.category === 'soiree') return text('Soirée','Sherehe');
     if (photo.category === 'civil') return window.t('moment.civil');
     if (photo.category === 'religieux') return window.t('moment.eglise');
     return text('Notre journée','Siku yetu');
   }
   filters.forEach(btn => btn.onclick = () => {
     active = btn.dataset.filter;
+    history.replaceState(null, '', active === 'all' ? '#photos' : '#' + active);
+    limit = 24;
+    render();
+  });
+  window.addEventListener('hashchange', () => {
+    active = selectedFilter();
     limit = 24;
     render();
   });

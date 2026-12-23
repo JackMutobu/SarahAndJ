@@ -49,9 +49,9 @@ body:has(#photos-view[open]){overflow:hidden}
  .replay-cover{width:29vw}
  .replay strong{font-size:clamp(16px,4.7vw,23px)}
  .replay small{font-size:clamp(9px,2.6vw,12px);margin-top:4px}
- .photos-filters{font-size:clamp(12px,3.35vw,15px);gap:2px}
- .photos-filters button{padding:10px 3vw}
- .photos-filters small{margin-left:1px}
+ .photos-filters{font-size:clamp(12px,3.2vw,15px);gap:2px;display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+ .photos-filters button{padding:8px 2px}
+ .photos-filters small{display:block;margin-left:0;font-size:11px}
  .photos-tools{font-size:11px;gap:16px}
  #photos-grid:not(:empty){margin-top:14px}
  #photos-grid button.wide:not(:first-child){aspect-ratio:1.5;min-height:0}
@@ -71,3 +71,5 @@ body:has(#photos-view[open]){overflow:hidden}
  #photos-grid:has(>button:nth-child(2):last-child){grid-template-columns:1fr}
  #photos-grid:has(>button:nth-child(2):last-child) button.wide:first-child{aspect-ratio:1.48}
 }
+
+@media(max-width:365px){.photos-filters{grid-template-columns:repeat(2,1fr)}.photos-filters small{display:inline;margin-left:4px}.photos-filters button{padding:11px 2px}}
